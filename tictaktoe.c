@@ -4,8 +4,6 @@
 //Music libery header & its delcaration/functions*******************************/
 #define MINIAUDIO_IMPLEMENTATION 
 #include "miniaudio.h" 
-int is_muted = 0;
-int *is_muted_ptr;
 
 ma_engine engine;
 ma_sound main_menu_music;       // object to store main menu music
@@ -31,12 +29,12 @@ void mute_music();
 // Global Variables Declaration
 GtkWidget *buttons[SIZE][SIZE];
 GtkWidget *label; // Label to display the current player's turn
-GtkWidget *mainMenu;
-GtkWidget *diffMenu;
+GtkWidget *mainMenu; 
+GtkWidget *diffMenu; //Difficulty select window
 GtkWidget *gameWindow;
 GtkWidget *grid; // Define the grid for the Tic Tac Toe buttons
 GtkWidget *create_board();
-GtkWidget *create_board1P();
+GtkWidget *create_board1P(); //game board for 1Player mode
 int board[SIZE][SIZE];       // 2D array store the state of the game (0 for empty, 1 for player 1, 2 for player 2)
 int currentPlayer;           // Track the current player (1 or 2)
 int game_active;             // Flag to indicate if the game is active (1) or over (0)
@@ -46,8 +44,10 @@ GtkWidget *scoreboard; // Text line to display Player Tie Player
                        //                        {0}  {2}  {3}
 int score[3];          // Variable to keep track of the score in the session. 0 = Player 1 score, 1 = Player 2 score, 2 = Tie score
 int availmoves[9];
-int *choiceptr;
-int choice = 0; //for difficlty select
+int *choiceptr; //pointer variable for difficulty select 
+int choice = 0; // variable for difficlty select (0 = Main Menu, 1 = Easy, 3 = Hard, 4 = Impossible)
+int is_muted = 0; //variable to mute music (0 = not muted, 1 = muted)
+int *is_muted_ptr; //pointer variable for mute music variable 
 
 // Function Declaration
 void init_game();
