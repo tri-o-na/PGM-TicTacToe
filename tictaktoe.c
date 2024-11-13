@@ -1,6 +1,6 @@
 #include <gtk/gtk.h> //GUI library to call out new window
 // #include <gst/gst.h>
-
+//hi
 //Music libery header & its delcaration/functions*******************************/
 #define MINIAUDIO_IMPLEMENTATION 
 #include "miniaudio.h" 
