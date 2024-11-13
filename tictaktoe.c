@@ -43,7 +43,7 @@ static int is_dark_mode = 0; // Global variable to track dark mode state
 GtkWidget *scoreboard; // Text line to display Player Tie Player
                        //                        {0}  {2}  {3}
 int score[3];          // Variable to keep track of the score in the session. 0 = Player 1 score, 1 = Player 2 score, 2 = Tie score
-int availmoves[9];
+int availmoves[9]; // array to store the flattened index of empty spaces for the RNG
 int *choiceptr; //pointer variable for difficulty select 
 int choice = 0; // variable for difficlty select (0 = Main Menu, 1 = Easy, 3 = Hard, 4 = Impossible)
 int is_muted = 0; //variable to mute music (0 = not muted, 1 = muted)
@@ -52,21 +52,21 @@ int *is_muted_ptr; //pointer variable for mute music variable
 // Function Declaration
 void init_game();
 void on_button_clicked(GtkWidget *button, gpointer data);
-void on_button_clicked1P(GtkWidget *xoButton, gpointer data);
+void on_button_clicked1P(GtkWidget *xoButton, gpointer data); //when the buttons on the board is clicked for 1Player mode
 int check_winner();
 int check_tie();
-int check_winner1P();
-int check_tie1P();
+int check_winner1P(); // minimax uses this function to check for winner
+int check_tie1P(); // minimax uses this function to check for tie
 void reset_game();      // when restart game button is clicked
 void two_player_mode(); // when two player button is clicked
-void one_player_mode();
-void diffsel();
-void one_player_button(GtkWidget *widget, gpointer data);
-void main_menu_button(GtkWidget *widget, gpointer data);
-void two_player_button(GtkWidget *widget, gpointer data);
-void easymode_button(GtkWidget *widget, gpointer data);
-void hardmode_button(GtkWidget *widget, gpointer data);
-void impossiblemode_button(GtkWidget *widget, gpointer data);
+void one_player_mode(); // to create the one player window 
+void diffsel(); //to create the difficulty select menu
+void one_player_button(GtkWidget *widget, gpointer data); //button for 'One PLayer'
+void main_menu_button(GtkWidget *widget, gpointer data); //button for 'Main Menu'
+void two_player_button(GtkWidget *widget, gpointer data); //button for 'Two Player'
+void easymode_button(GtkWidget *widget, gpointer data); //button for 'Easy'
+void hardmode_button(GtkWidget *widget, gpointer data); //button for 'Hard'
+void impossiblemode_button(GtkWidget *widget, gpointer data); //button for 'Impossible'
 void mainmenu1P_button(GtkWidget *widget, gpointer data);
 void main_menu();
 void apply_css();
@@ -1091,7 +1091,7 @@ void init_audio()
         printf("Failed to load easy_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/Hard.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
+    if (ma_sound_init_from_file(&engine, "music_files/Normal.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
     {
         printf("Failed to load hard_music.\n");
     }
