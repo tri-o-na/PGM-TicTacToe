@@ -1096,7 +1096,7 @@ void init_audio()
         printf("Failed to load easy_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/Normal.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
+    if (ma_sound_init_from_file(&engine, "music_files/Hard.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
     {
         printf("Failed to load hard_music.\n");
     }
@@ -1185,7 +1185,7 @@ void stop_all_music()
 {
     ma_sound_stop(&main_menu_music);                //Stop main menu music
     ma_sound_stop(&easy_music);                     //Stop easy music
-    ma_sound_stop(&hard_music);                   //Stop normal music
+    ma_sound_stop(&hard_music);                   //Stop hard music
     ma_sound_stop(&impossible_music);               //Stop impossible music
     ma_sound_stop(&you_win_music);                  //Stop you win music
     ma_sound_stop(&you_lose_music);                 //Stop you lose music
