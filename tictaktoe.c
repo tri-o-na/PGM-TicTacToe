@@ -1,6 +1,6 @@
 #include <gtk/gtk.h> //GUI library to call out new window
 // #include <gst/gst.h>
-
+//hi
 //Music libery header & its delcaration/functions*******************************/
 #define MINIAUDIO_IMPLEMENTATION 
 #include "miniaudio.h" 
@@ -51,10 +51,10 @@ int *is_muted_ptr;                  // Pointer variable for mute music variable
 
 // Function Declaration
 void init_game();                                                           // Initialize the game
-void board_button_clicked2P(GtkWidget *button, gpointer data);                // When two player mode board button is clicked
+void board_button_clicked2P(GtkWidget *button, gpointer data);              // When two player mode board button is clicked
 void board_button_clicked1P(GtkWidget *xoButton, gpointer data);            // When one player mode board button is clicked
-int check_winner2P();                                                         // Check for a winner in two player mode
-int check_tie2P();                                                            // Check for a tie in two player mode
+int check_winner2P();                                                       // Check for a winner in two player mode
+int check_tie2P();                                                          // Check for a tie in two player mode
 int check_winner1P();                                                       // Minimax uses this function to check for winner
 int check_tie1P();                                                          // Minimax uses this function to check for tie
 void reset_game();                                                          // When restart game button is clicked
@@ -75,12 +75,11 @@ void dark_mode_button(GtkWidget *widget, gpointer data);                    // B
 static gboolean draw_grid(GtkWidget *widget, cairo_t *cr, gpointer data);   // Draw grid lines
 void AImove();                                                              // AI move    
 void randmove(int *row,int *col);               
-
 void init_scoreboard(GtkWidget *vbox);
 void update_scoreboard(int winner);
 void reset_scoreboard();
-int minimax(int depth, int alpha, int beta, int max);
-int bestmove(int *bestrow, int *bestcol);
+int minimax(int depth, int alpha, int beta, int max);                       // Minimax algorithm 
+int bestmove(int *bestrow, int *bestcol);                                   // Function to start the minimax and choose the best move
 
 
 // Apply CSS for styling
@@ -115,7 +114,6 @@ int main(int argc, char *argv[])
     cleanup_audio();                    //Shut downs music when exiting the programe
     return 0;                           // Exit the program
 }
-
 
 // Main Menu window
 void main_menu()
@@ -264,8 +262,8 @@ void two_player_mode()
 // Create 3x3 Tic Tac Toe Board for two player mode
 GtkWidget *create_board2P()
 {
-    GtkWidget *gridContainer = gtk_grid_new();                                                                                  // Create a new grid container for the Tic Tac Toe board    
-    gtk_widget_set_name(gridContainer, "gridContainer");                                                                        // Set gridContainer as id "gridContainer" for CSS styling
+    GtkWidget *gridContainer = gtk_grid_new(); // Create a new grid container for the Tic Tac Toe board    
+    gtk_widget_set_name(gridContainer, "gridContainer"); // Set gridContainer as id "gridContainer" for CSS styling
 
     // Create buttons for each cell in the grid
     for (int i = 0; i < SIZE; i++) // Loop through each row in the grid
@@ -597,31 +595,35 @@ void dark_mode_button(GtkWidget *widget, gpointer data)
 
 int bestmove(int *bestrow, int *bestcol)
 {
-    int bestscore = -1000;
-    int alpha = -1000;
-    int beta = 1000;
+    int movescore; // declare variables
+    int bestscore = -1000; //sets the bestmove to a very low score
+    int alpha = -1000; //sets alpha to a low score
+    int beta = 1000; //sets beta to a low score
 
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < 3; i++) //lopp through the rows
     {
-        for (int j = 0; j < 3; j++)
+        for (int j = 0; j < 3; j++) //loop through columns
         {
-            if (board[i][j] == 0)
-            {                    // Check if cell is empty
-                board[i][j] = 2; // AI makes a tentative move
+            if (board[i][j] == 0) // Check if cell is empty
+            {                    
+                board[i][j] = 2; // AI makes a move
 
-                int movescore = minimax(0, alpha, beta, 0); // Evaluate the move
-                board[i][j] = 0;                            // Undo the move
+                movescore = minimax(0, alpha, beta, 0); //recalls itself to simulate the game until terminal state is reached and score of the move is returned
+                board[i][j] = 0; // Undo the move
 
-                if (movescore > bestscore)
-                { // Track the best move
-                    bestscore = movescore;
-                    *bestrow = i;
-                    *bestcol = j;
+                if (movescore > bestscore) //if the movescore if > bestscore
+                { 
+                    bestscore = movescore; //bestscore will be updated 
+                    *bestrow = i; //updates the index for the best move
+                    *bestcol = j; //updates the index for the best move
                 }
-                alpha = bestscore > alpha ? bestscore : alpha; // Update alpha
+                if (bestscore > alpha) 
+                {
+                    alpha = bestscore; //updates alpha if the bestscore if more than alpha
+                }
 
-                // Beta cutoff (pruning)
-                if (beta <= alpha)
+                
+                if (beta <= alpha) //if beta is less than or equal to alpha, pruning occurs
                 {
                     break;
                 }
@@ -629,49 +631,49 @@ int bestmove(int *bestrow, int *bestcol)
         }
         if (beta <= alpha)
         {
-            break; // Break out of the outer loop for beta cutoff
+            break; // Break out of the outer loop for pruning
         }
     }
-    return bestscore;
+    return bestscore; //bestscore is returned for the function to keep track
 }
 
 int minimax(int depth,int alpha,int beta, int max)
 {
-    int score = check_winner1P();
-    if (score == 10)
+    int score = check_winner1P(); //initialises variable to the value that check_winner1P returns for ease of reading 
+    if (score == 10) //if AI wins
     {
-        return score-depth;
+        return score-depth; //depth is subtracted from score to make AI choose the fasteset route to win
     }
-    else if (score ==-10)
+    else if (score ==-10) //if AI lose
     {
-        return score+depth;
+        return score+depth; //depth is added to score to make AI delay the loss
     }
-    else if (check_tie1P() == 0)
+    else if (check_tie1P() == 0) 
     {
-        return 0;
+        return 0; //if draw, end the minimax and return score of 0
     }    
 
-    if(max==1) //computer's turn//
+    if(max==1) //AI's turn (maximising player)
     {
-        int bestscore=-1000;
-        for(int i=0;i<3;i++)
+        int bestscore=-1000; //set best score to a low number 
+        for(int i=0;i<3;i++) //loop through rows
         {
-            for(int j=0;j<3;j++)
+            for(int j=0;j<3;j++) //loop through columns
             {
-                if (board[i][j]==0)
+                if (board[i][j]==0) //if space is empty
                 {
-                    board[i][j]=2;
-                    int movescore= minimax(depth+1,alpha,beta,0);
-                    board[i][j]=0;
-                    if (movescore>bestscore)
+                    board[i][j]=2; //AI makes a move 
+                    int movescore= minimax(depth+1,alpha,beta,0); //recalls itself to simulate the game until terminal state is reached and score of the move is returned
+                    board[i][j]=0; //undo the move
+                    if (movescore>bestscore) 
                     {
-                        bestscore=movescore;
+                        bestscore=movescore; //updates bestscore if movescore is higher
                     }
-                    if (bestscore>alpha)
+                    if (bestscore>alpha) 
                     {
-                        alpha =bestscore;
+                        alpha =bestscore; //updates alpha if bestscore is higher
                     }
-                    if (beta<=alpha)
+                    if (beta<=alpha) //if beta is less than or equals to alpha, pruning occurs 
                     {
                         break;
                     }
@@ -679,43 +681,48 @@ int minimax(int depth,int alpha,int beta, int max)
                 }
                 
             }
-            if (beta<=alpha) break;
+            if(beta<=alpha)
+            {
+                break; //breaks out of the outer loop for pruning 
+            }
         }
-        return bestscore;
+        return bestscore; //bestscore is returned for minimax to keep track 
     }
 
-    if(max==0) //player's turn//
+    if(max==0) //Player's turn (minimising player)
     {
-        int bestscore=1000;
-        for(int i=0;i<3;i++)
+        int bestscore=1000; //sets bestscore to a high value 
+        for(int i=0;i<3;i++) //loop through rows 
         {
-            for(int j=0;j<3;j++)
+            for(int j=0;j<3;j++) //loop through columns
             {
-                if (board[i][j]==0)
+                if (board[i][j]==0) //if board space is empty
                 {
-                    board[i][j]=1;
-                    int movescore= minimax(depth+1,alpha,beta,1);
-                    board[i][j]=0;
+                    board[i][j]=1; //Player makes a move
+                    int movescore= minimax(depth+1,alpha,beta,1); //recalls itself to simulate the game until terminal state is reached and score of the move is returned
+                    board[i][j]=0; //undo the move
                     if (movescore<bestscore)
                     {
-                        bestscore=movescore;
+                        bestscore=movescore; //updates bestscore if movescore is lower
                     }
-                    if (bestscore<beta)
+                    if (bestscore<beta) 
                     {
-                        beta =bestscore;
+                        beta =bestscore; //updates beta if bestscore is lower
                     }
-                    if (alpha>=beta)
+                    if (alpha>=beta) //if alpha is more than or equals to beta, pruning occurs 
                     {
                         break;
                     }
 
                 }
             }
-            if (alpha>=beta) break;
+            if (alpha>=beta)
+            {
+                break; //breaks out of the outer loop for pruning 
+            }
         }
-        return bestscore;
+        return bestscore; //bestscore is returned for fucntion to keep track
     }
-    return score;
 }
 
 void one_player_mode()
@@ -772,7 +779,7 @@ void one_player_mode()
 
     gtk_widget_show_all(gameWindow);
     apply_css(); // Apply CSS styles
-    init_game();
+    init_game(); //Initialise game 
 }
 
 // Create 3x3 Tic Tac Toe Board
@@ -834,44 +841,43 @@ void board_button_clicked1P(GtkWidget *xoButton, gpointer data)
 
         if (game_active)
         { // Only switch turn if game is still active
-            AImove();
+            AImove(); //AI makes a move
         }
     }
 }
 
 void AImove()
 {
-    int row,col;
-    int difficulty;
+    int row,col,difficulty; //declaring variables
     
-    switch(choice)
+    switch(choice) //determines the difficulty depending on the value of 'choice'
     {
         case 1:
-            difficulty=30;
+            difficulty=30; //70% chance for AI to make a random move
             break;
 
         case 3:
-            difficulty=80;
+            difficulty=80; //20% chance for AI to make a random move
             break;
 
         case 4:
-            difficulty=102;
+            difficulty=102; //0% chance for AI to make a random move
             break;
             
     }
-    srand(time(NULL));
-    int random= rand() % 101;
+    srand(time(NULL)); //set seed of random number generator to be based on current time to ensure that the numbers generated does not have a pattern
+    int random= rand() % 101; //choose a number from 0-100
     if (difficulty<= random)
     {
-        randmove(&row,&col);
+        randmove(&row,&col); //if random number is higher than or equals to 'difficulty', AI makes a random move
     }
     else  
     {
-        bestmove(&row,&col);
+        bestmove(&row,&col); //else the bestmove is played
     }
-    if (board[row][col] == 0)
-    {                                    // Check if the cell is empty
-        board[row][col] = 2; // mark the board
+    if (board[row][col] == 0) // Check if the cell is empty
+    {                                    
+        board[row][col] = 2; //AI takes its turn
 
         // Set the button label directly
         gtk_button_set_label(GTK_BUTTON(buttons[row][col]),"O");
@@ -879,8 +885,8 @@ void AImove()
         // Set a name for the button for CSS styling
         gtk_widget_set_name(buttons[row][col], "xoButton"); // Use the button's name
 
-        check_winner2P();
-        check_tie2P();
+        check_winner2P(); //check if anyone has won 
+        check_tie2P(); //check for tie 
 
 }
 }
@@ -1108,7 +1114,7 @@ void init_audio()
         printf("Failed to load easy_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/Normal.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
+    if (ma_sound_init_from_file(&engine, "music_files/Hard.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
     {
         printf("Failed to load hard_music.\n");
     }
@@ -1197,7 +1203,7 @@ void stop_all_music()
 {
     ma_sound_stop(&main_menu_music);                //Stop main menu music
     ma_sound_stop(&easy_music);                     //Stop easy music
-    ma_sound_stop(&hard_music);                   //Stop normal music
+    ma_sound_stop(&hard_music);                   //Stop hard music
     ma_sound_stop(&impossible_music);               //Stop impossible music
     ma_sound_stop(&you_win_music);                  //Stop you win music
     ma_sound_stop(&you_lose_music);                 //Stop you lose music
