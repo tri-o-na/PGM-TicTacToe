@@ -1,0 +1,94 @@
+#mainWindow,
+#playWindow {
+    background-color: #ffffff;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button {
+    /* font-size: 100px; */
+    padding: 10px;
+    border: solid 1px white;
+    background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+    /* Light gradient */
+    /* background-color: #FAF9F6; */
+    box-shadow: none;
+    color: black;
+}
+
+
+#header {
+    font-size: 45px;
+    font-weight: bold;
+    font-family: fantasy;
+
+}
+
+#scoreText{
+    color:black;
+    font-size: 20px;
+}
+#turnText{
+    color: black;
+    font-size: 24px;   
+} 
+
+#onePlayerButton,
+#twoPlayerButton,
+#darkModeButton,
+#soundButton,
+#restartButton,
+#menuButton, 
+#easy,
+#hard,
+#impossible,
+#mainmenu1P{
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#darkModeButton,
+#soundButton {
+    color: #1d1d1d;
+    text-shadow: none;
+}
+
+#textLabel {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+#xoButton {
+    font-size: 70px;
+    font-weight: bold;
+    padding: 0px;
+}
+
+#xoImage {
+    /* background-color: blue; */
+    padding: 5px;
+    border-radius: 5px;
+    margin: 100px;
+}
+
+
+/* pop ups */
+#popUpLabel{
+    font-size: 24px;
+    font-weight: bold;
+    color: #333333; /* Dark gray */
+    padding: 10px;
+}
+
+.dialog {
+    background-color: #f0f0f0; /* Light gray for the dialog background */
+    border: 2px solid #AABFA9; /* Match grid line color */
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Style for the dialog background */
+#dialog {
+    background-color: transparent;
+}
