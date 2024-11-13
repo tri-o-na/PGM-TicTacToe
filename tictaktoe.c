@@ -33,7 +33,7 @@ GtkWidget *mainMenu;                // Define the main menu window
 GtkWidget *diffMenu;                // Define the difficulty select window
 GtkWidget *gameWindow;              // Define the game window
 GtkWidget *grid;                    // Define the grid for the Tic Tac Toe buttons
-GtkWidget *create_board();          // Create the 3x3 Tic Tac Toe board
+GtkWidget *create_board2P();        // Game board for 2Player mode
 GtkWidget *create_board1P();        // Game board for 1Player mode
 int board[SIZE][SIZE];              // 2D array store the state of the game (0 for empty, 1 for player 1, 2 for player 2)
 int currentPlayer;                  // Track the current player (1 or 2)
@@ -228,7 +228,7 @@ void two_player_mode()
     init_scoreboard(vbox);
 
     // Create the 3x3 game board
-    GtkWidget *gridContainer = create_board();                          
+    GtkWidget *gridContainer = create_board2P();                        
     gtk_widget_set_name(gridContainer, "gridContainer");                              // Set gridContainer as id "gridContainer" for CSS styling
 
     // Centeralised gameboard
@@ -261,8 +261,8 @@ void two_player_mode()
     apply_css(); // Apply CSS styles
 }
 
-// Create 3x3 Tic Tac Toe Board
-GtkWidget *create_board()
+// Create 3x3 Tic Tac Toe Board for two player mode
+GtkWidget *create_board2P()
 {
     GtkWidget *gridContainer = gtk_grid_new();                                                                                  // Create a new grid container for the Tic Tac Toe board    
     gtk_widget_set_name(gridContainer, "gridContainer");                                                                        // Set gridContainer as id "gridContainer" for CSS styling
