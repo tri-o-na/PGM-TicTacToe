@@ -6,15 +6,15 @@
 #include "miniaudio.h" 
 
 ma_engine engine;
-ma_sound main_menu_music;       // Object to store main menu music
-ma_sound easy_music;            // Object to store easy music
-ma_sound hard_music;            // Object to store normal music
-ma_sound impossible_music;      // Object to store impossible music
-ma_sound you_win_music;         // Object to store You win music
-ma_sound you_lose_music;        // Object to store You lose music
-ma_sound draw_music;            // Object to store draw music
-ma_sound button_music;          // Object to store button pressed music
-ma_sound click_music;           // Object to store choice click music
+ma_sound main_menu_music;       // object to store main menu music
+ma_sound easy_music;            // object to store easy music
+ma_sound hard_music;          // object to store normal music
+ma_sound impossible_music;      // object to store impossible music
+ma_sound you_win_music;         // object to store You win music
+ma_sound you_lose_music;        // object to store You lose music
+ma_sound draw_music;            // object to store draw music
+ma_sound button_music;          // object to store button pressed music
+ma_sound click_music;           // object to store choice click music
 
 void play_music(ma_sound *music);
 void play_sound_effect(ma_sound *music);
@@ -27,138 +27,135 @@ void mute_music();
 #define SIZE 3 // Size of the Tic Tac Toe grid (3x3)
 
 // Global Variables Declaration
-GtkWidget *buttons[SIZE][SIZE];     // 2D array to store the buttons for the Tic Tac Toe grid
-GtkWidget *label;                   // Label to display the current player's turn
-GtkWidget *mainMenu;                // Define the main menu window
-GtkWidget *diffMenu;                // Define the difficulty select window
-GtkWidget *gameWindow;              // Define the game window
-GtkWidget *grid;                    // Define the grid for the Tic Tac Toe buttons
-GtkWidget *create_board2P();        // Game board for 2Player mode
-GtkWidget *create_board1P();        // Game board for 1Player mode
-int board[SIZE][SIZE];              // 2D array store the state of the game (0 for empty, 1 for player 1, 2 for player 2)
-int currentPlayer;                  // Track the current player (1 or 2)
-int game_active;                    // Flag to indicate if the game is active (1) or over (0)
-static int is_dark_mode = 0;        // Global variable to track dark mode state
+GtkWidget *buttons[SIZE][SIZE];
+GtkWidget *label; // Label to display the current player's turn
+GtkWidget *mainMenu; 
+GtkWidget *diffMenu; //Difficulty select window
+GtkWidget *gameWindow;
+GtkWidget *grid; // Define the grid for the Tic Tac Toe buttons
+GtkWidget *create_board();
+GtkWidget *create_board1P(); //game board for 1Player mode
+int board[SIZE][SIZE];       // 2D array store the state of the game (0 for empty, 1 for player 1, 2 for player 2)
+int currentPlayer;           // Track the current player (1 or 2)
+int game_active;             // Flag to indicate if the game is active (1) or over (0)
+static int is_dark_mode = 0; // Global variable to track dark mode state
 
-GtkWidget *scoreboard;              // Text line to display Player Tie Player
-                                    //                        {0}  {2}  {3}
-int score[3];                       // Variable to keep track of the score in the session. 0 = Player 1 score, 1 = Player 2 score, 2 = Tie score
-int availmoves[9];                  // Array to store the flattened index of empty spaces for the RNG
-int *choiceptr;                     // Pointer variable for difficulty select 
-int choice = 0;                     // Variable for difficlty select (0 = Main Menu, 1 = Easy, 3 = Hard, 4 = Impossible)
-int is_muted = 0;                   // Variable to mute music (0 = not muted, 1 = muted)
-int *is_muted_ptr;                  // Pointer variable for mute music variable 
+GtkWidget *scoreboard; // Text line to display Player Tie Player
+                       //                        {0}  {2}  {3}
+int score[3];          // Variable to keep track of the score in the session. 0 = Player 1 score, 1 = Player 2 score, 2 = Tie score
+int availmoves[9]; // array to store the flattened index of empty spaces for the RNG
+int *choiceptr; //pointer variable for difficulty select 
+int choice = 0; // variable for difficlty select (0 = Main Menu, 1 = Easy, 3 = Hard, 4 = Impossible)
+int is_muted = 0; //variable to mute music (0 = not muted, 1 = muted)
+int *is_muted_ptr; //pointer variable for mute music variable 
 
 // Function Declaration
-void init_game();                                                           // Initialize the game
-void board_button_clicked2P(GtkWidget *button, gpointer data);              // When two player mode board button is clicked
-void board_button_clicked1P(GtkWidget *xoButton, gpointer data);            // When one player mode board button is clicked
-int check_winner2P();                                                       // Check for a winner in two player mode
-int check_tie2P();                                                          // Check for a tie in two player mode
-int check_winner1P();                                                       // Minimax uses this function to check for winner
-int check_tie1P();                                                          // Minimax uses this function to check for tie
-void reset_game();                                                          // When restart game button is clicked
-void two_player_mode();                                                     // When two player button is clicked
-void one_player_mode();                                                     // Create the one player window 
-void diffsel();                                                             // Create the difficulty select menu
-void one_player_button(GtkWidget *widget, gpointer data);                   // Button for 'One PLayer'
-void mainmenu2P_button(GtkWidget *widget, gpointer data);                   // Button for 'Main Menu'
-void two_player_button(GtkWidget *widget, gpointer data);                   // Button for 'Two Player'
-void easymode_button(GtkWidget *widget, gpointer data);                     // Button for 'Easy'
-void hardmode_button(GtkWidget *widget, gpointer data);                     // Button for 'Hard'
-void impossiblemode_button(GtkWidget *widget, gpointer data);               // Button for 'Impossible'
-void mainmenu1P_button(GtkWidget *widget, gpointer data);                   // Button for 'Main Menu' in 1P mode
-void main_menu();                                                           // Create the Main menu window
-void apply_css();                                                           // Apply CSS for styling    
-void toggle_dark_mode();                                                    // Dark mode
-void dark_mode_button(GtkWidget *widget, gpointer data);                    // Button for 'Dark Mode'
-static gboolean draw_grid(GtkWidget *widget, cairo_t *cr, gpointer data);   // Draw grid lines
-void AImove();                                                              // AI move    
-void randmove(int *row,int *col);               
+void init_game();
+void on_button_clicked(GtkWidget *button, gpointer data);
+void on_button_clicked1P(GtkWidget *xoButton, gpointer data); //when the buttons on the board is clicked for 1Player mode
+int check_winner();
+int check_tie();
+int check_winner1P(); // minimax uses this function to check for winner
+int check_tie1P(); // minimax uses this function to check for tie
+void reset_game();      // when restart game button is clicked
+void two_player_mode(); // when two player button is clicked
+void one_player_mode(); // to create the one player window 
+void diffsel(); //to create the difficulty select menu
+void one_player_button(GtkWidget *widget, gpointer data); //button for 'One PLayer'
+void main_menu_button(GtkWidget *widget, gpointer data); //button for 'Main Menu'
+void two_player_button(GtkWidget *widget, gpointer data); //button for 'Two Player'
+void easymode_button(GtkWidget *widget, gpointer data); //button for 'Easy'
+void hardmode_button(GtkWidget *widget, gpointer data); //button for 'Hard'
+void impossiblemode_button(GtkWidget *widget, gpointer data); //button for 'Impossible'
+void mainmenu1P_button(GtkWidget *widget, gpointer data);˜
+void main_menu();
+void apply_css();
+void toggle_dark_mode();
+void dark_mode_button(GtkWidget *widget, gpointer data);
+static gboolean draw_grid(GtkWidget *widget, cairo_t *cr, gpointer data);
+void AImove(); //For AI to make a move on the board
+void randmove(int *row,int *col); //to generate a random move
 void init_scoreboard(GtkWidget *vbox);
 void update_scoreboard(int winner);
 void reset_scoreboard();
-int minimax(int depth, int alpha, int beta, int max);                       // Minimax algorithm 
-int bestmove(int *bestrow, int *bestcol);                                   // Function to start the minimax and choose the best move
+int minimax(int depth, int alpha, int beta, int max); //minimax algorithm 
+int bestmove(int *bestrow, int *bestcol); //function to start the minimax and choose the best move
 
+int main(int argc, char *argv[])
+{
+    gtk_init(&argc, &argv); // Initialize GTK library
+    init_audio(); // Starts Music engine
+    main_menu();
+    gtk_main();
+    cleanup_audio(); //Shut downs music when exiting the programe
+    return 0; // Exit the program
+}
 
 // Apply CSS for styling
 void apply_css()
 {
-    GtkCssProvider *provider = gtk_css_provider_new(); // Create new CSS provider
+    GtkCssProvider *provider = gtk_css_provider_new(); // Create a new CSS provider
 
     // Load the main CSS
-    gtk_css_provider_load_from_path(provider, "tictaktoe.css", NULL); // Load CSS from tictaktoe.css file
-    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_USER); // Apply CSS provider to default screen based on user priority
+    gtk_css_provider_load_from_path(provider, "tictaktoe.css", NULL);
+    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_USER);
 
-    // Load dark mode CSS if dark mode is on
+    // Load dark mode CSS if dark mode is active
     if (is_dark_mode)
     {
-        GtkCssProvider *darkMode_provider = gtk_css_provider_new(); // Create new CSS provider
-        gtk_css_provider_load_from_path(darkMode_provider, "darkmode.css", NULL); // Load CSS from darkmode.css file
-        gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(darkMode_provider), GTK_STYLE_PROVIDER_PRIORITY_USER); // Apply CSS dark mode provider to default screen based on user priority
+        GtkCssProvider *dark_provider = gtk_css_provider_new();
+        gtk_css_provider_load_from_path(dark_provider, "darkmode.css", NULL);
+        gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(dark_provider), GTK_STYLE_PROVIDER_PRIORITY_USER);
 
-        g_object_unref(darkMode_provider); // Release dark mode provider
+        g_object_unref(dark_provider); // Release the dark provider
     }
 
     g_object_unref(provider); // Release the main CSS provider
 }
 
-// Main function
-int main(int argc, char *argv[])
-{
-    gtk_init(&argc, &argv);             // Initialize GTK library
-    init_audio();                       // Starts Music engine
-    main_menu();                        // Calls for main menu function to display main menu window
-    gtk_main();                         // Start the GTK main loop
-    cleanup_audio();                    //Shut downs music when exiting the programe
-    return 0;                           // Exit the program
-}
-
-// Main Menu window
+// Main Menu
 void main_menu()
 {
-    // Set up the main menu window
-    mainMenu = gtk_window_new(GTK_WINDOW_TOPLEVEL);                             // Create a new window for the main menu
-    gtk_window_set_title(GTK_WINDOW(mainMenu), "Tic Tac Toe");                  // Set the title of the window as Tic Tac Toe
-    gtk_window_set_default_size(GTK_WINDOW(mainMenu), 600, 800);                // Set the window size as width: 600, height: 800
-    gtk_window_set_resizable(GTK_WINDOW(mainMenu), FALSE);                      // Disable window resizing
-    gtk_widget_set_name(mainMenu, "mainWindow");                                // Set mainMenu as id "mainWindow" for CSS styling
+    // window set-up
+    mainMenu = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    gtk_window_set_title(GTK_WINDOW(mainMenu), "Tic Tac Toe");
+    gtk_window_set_default_size(GTK_WINDOW(mainMenu), 600, 800);
+    gtk_window_set_resizable(GTK_WINDOW(mainMenu), FALSE);
+    gtk_widget_set_name(mainMenu, "mainWindow");
 
     // Create header label
-    GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");                      // Create a label with "TIC TAC TOE"
-    gtk_widget_set_name(headerLabel, "header");                                 // Set headerLabel as id "header" for CSS styling
+    GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");
+    gtk_widget_set_name(headerLabel, "header");
 
-    // Create buttons for player modes
-    GtkWidget *onePlayerButton = gtk_button_new_with_label("One Player");       // Create a one player mode button with label "One Player"
-    gtk_widget_set_name(onePlayerButton, "onePlayerButton");                    // Set onePlayerButton as id "onePlayerButton" for CSS styling
-    GtkWidget *twoPlayerButton = gtk_button_new_with_label("Two Player");       // Create a two player mode button with label "Two Player"
-    gtk_widget_set_name(twoPlayerButton, "twoPlayerButton");                    // Set twoPlayerButton as id "twoPlayerButton" for CSS styling
-
-    // Create a vertical box to hold the widgets
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);
 
-    // Create toggle button for dark mode
+    // Create buttons for player modes
+    GtkWidget *onePlayerButton = gtk_button_new_with_label("One Player");
+    gtk_widget_set_name(onePlayerButton, "onePlayerButton"); // Set a name for CSS styling
+    GtkWidget *twoPlayerButton = gtk_button_new_with_label("Two Player");
+    gtk_widget_set_name(twoPlayerButton, "twoPlayerButton"); // Set a name for CSS styling
+
+    // Create a toggle button for dark mode
     GtkWidget *darkModeButton = gtk_button_new();
-    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
-    gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon);                 // Set the icon image for the button
-    gtk_widget_set_name(darkModeButton, "darkModeButton");                      // Set darkModeButton as id "darkModeButton" for CSS styling
+    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON);
+    gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon); // Set the icon image for the button
+    gtk_widget_set_name(darkModeButton, "darkModeButton");      // Set a name for CSS styling
 
     // Create sound button with icon
     GtkWidget *soundButton = gtk_button_new();
-    GtkWidget *soundIcon = gtk_image_new_from_icon_name("audio-volume-high", GTK_ICON_SIZE_BUTTON); // Create icon image for sound button
+    GtkWidget *soundIcon = gtk_image_new_from_icon_name("audio-volume-high", GTK_ICON_SIZE_BUTTON); // Use an appropriate icon name
     gtk_button_set_image(GTK_BUTTON(soundButton), soundIcon);                                       // Set the icon image for the button
-    gtk_widget_set_name(soundButton, "soundButton");                                                // Set soundButton as id "soundButton" for CSS styling
+    gtk_widget_set_name(soundButton, "soundButton");                                                // Set a name for CSS styling
 
-    g_signal_connect(onePlayerButton, "clicked", G_CALLBACK(one_player_button), NULL);              // Calls for one_player_button function when onePlayerButton is clicked
-    g_signal_connect(twoPlayerButton, "clicked", G_CALLBACK(two_player_button), NULL);              // Calls for two_player_button function when twoPlayerButton is clicked
-    g_signal_connect(darkModeButton, "clicked", G_CALLBACK(dark_mode_button), NULL);                // Calls for dark_mode_button function when darkModeButton is clicked
-    g_signal_connect(soundButton, "clicked", G_CALLBACK(mute_music), NULL);                         // Calls for mute_music function when darkModeButton is clicked
+    g_signal_connect(onePlayerButton, "clicked", G_CALLBACK(one_player_button), NULL); // code to switch to one player game
+    g_signal_connect(twoPlayerButton, "clicked", G_CALLBACK(two_player_button), NULL);
+    g_signal_connect(darkModeButton, "clicked", G_CALLBACK(dark_mode_button), NULL);
+    g_signal_connect(soundButton, "clicked", G_CALLBACK(mute_music), NULL); //***create sound off/on button
 
     // Create a GtkGrid for layout
     GtkWidget *grid = gtk_grid_new();
-    gtk_widget_set_halign(grid, GTK_ALIGN_CENTER); // Center the grid horizontally in the window
-    gtk_widget_set_valign(grid, GTK_ALIGN_CENTER); // Center the grid vertically in the window
+    gtk_widget_set_halign(grid, GTK_ALIGN_CENTER); // Center the grid in the window
+    gtk_widget_set_valign(grid, GTK_ALIGN_CENTER); // Center the grid vertically
 
     // Set row and column spacing
     gtk_grid_set_row_spacing(GTK_GRID(grid), 20);    // Add 20 pixels of space between rows
@@ -177,142 +174,137 @@ void main_menu()
     // Add the grid to the main window
     gtk_container_add(GTK_CONTAINER(mainMenu), grid);
 
+    // Exit program when window closed
+    g_signal_connect(mainMenu, "destroy", G_CALLBACK(gtk_main_quit), NULL);
+
+    gtk_widget_show_all(mainMenu);
+
     //Play Background music
     play_music(&main_menu_music);
 
     // Reset score board whenever you go back to main menu
     reset_scoreboard();
 
-    // Exit program when window closed
-    g_signal_connect(mainMenu, "destroy", G_CALLBACK(gtk_main_quit), NULL); 
-
-    // Display the main menu window with all widgets
-    gtk_widget_show_all(mainMenu); 
-
-    // Apply CSS styles
-    apply_css(); 
+    apply_css(); // Apply CSS styles
 
 }
 
-// Two Player Mode game window
+// Two Player Mode
 void two_player_mode()
 {
     // Plays battle music
     play_music(&easy_music);
-
     // Set up the two player game window
-    gameWindow = gtk_window_new(GTK_WINDOW_TOPLEVEL);                           // Create a new window for the two player mode game
-    gtk_window_set_title(GTK_WINDOW(gameWindow), "Tic Tac Toe");                // Set the title of the window as Tic Tac Toe
-    gtk_window_set_default_size(GTK_WINDOW(gameWindow), 600, 800);              // Set the window size as width: 600, height: 800
-    gtk_window_set_resizable(GTK_WINDOW(gameWindow), FALSE);                    // Disable window resizing 
-    gtk_widget_set_name(gameWindow, "playWindow");                              // Set gameWindow as id "playWindow" for CSS styling
+    gameWindow = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    gtk_window_set_title(GTK_WINDOW(gameWindow), "Tic Tac Toe");
+    gtk_window_set_default_size(GTK_WINDOW(gameWindow), 600, 800);
+    gtk_window_set_resizable(GTK_WINDOW(gameWindow), FALSE);
+    gtk_widget_set_name(gameWindow, "playWindow");
 
-    // Create a vertical box to hold the widgets
-    GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);    
+    GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);
+    // gtk_widget_set_name(vbox, "vbox");
 
     // Create header label and player's turn label
-    GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");                      // Create a label with the text "TIC TAC TOE"
-    gtk_widget_set_name(headerLabel, "header");                                 // Set headerLabel as id "header" for CSS styling
+    GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");
+    gtk_widget_set_name(headerLabel, "header");
 
-    label = gtk_label_new("Player 1 (X) Turn");                                 // Create a label with the text "Player 1 (X) Turn"
-    gtk_widget_set_name(label, "turnText");                                     // Set label as id "turnText" for CSS styling
+    label = gtk_label_new("Player 1 (X) Turn");
+    gtk_widget_set_name(label, "turnText");
 
-    gtk_box_pack_start(GTK_BOX(vbox), headerLabel, FALSE, FALSE, 0);            // Add header label to the vertical box
-    gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);                  // Add label to the vertical box
+    gtk_box_pack_start(GTK_BOX(vbox), headerLabel, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);
 
     // Initialize Scoreboard
     init_scoreboard(vbox);
 
     // Create the 3x3 game board
-    GtkWidget *gridContainer = create_board2P();                        
-    gtk_widget_set_name(gridContainer, "gridContainer");                              // Set gridContainer as id "gridContainer" for CSS styling
+    GtkWidget *gridContainer = create_board();
+    gtk_widget_set_name(gridContainer, "gridContainer");
 
     // Centeralised gameboard
     gtk_box_pack_start(GTK_BOX(vbox), gridContainer, TRUE, TRUE, 0);
 
     // Add restart and menu buttons
-    GtkWidget *restartButton = gtk_button_new_with_label("Restart");                  // Create a restart button with the label "Restart"
-    gtk_widget_set_name(restartButton, "restartButton");                              // Set a name for CSS styling
-    g_signal_connect(restartButton, "clicked", G_CALLBACK(reset_game), NULL);         // Calls for reset_game function when restartButton is clicked
+    GtkWidget *restartButton = gtk_button_new_with_label("Restart");
+    gtk_widget_set_name(restartButton, "restartButton"); // Set a name for CSS styling
+    g_signal_connect(restartButton, "clicked", G_CALLBACK(reset_game), NULL);
 
-    GtkWidget *menuButton = gtk_button_new_with_label("Back to Menu");                // Create a menu button with the label "Back to Menu"
-    gtk_widget_set_name(menuButton, "menuButton");                                    // Set menu button as id "menuButton" for CSS styling
-    g_signal_connect(menuButton, "clicked", G_CALLBACK(mainmenu2P_button), NULL);     // Calls for mainmenu2P_button when menuButton is clicked
+    GtkWidget *menuButton = gtk_button_new_with_label("Back to Menu");
+    gtk_widget_set_name(menuButton, "menuButton"); // Set a name for CSS styling
+    g_signal_connect(menuButton, "clicked", G_CALLBACK(main_menu_button), NULL);
 
-    // Add restart and menu buttons to the vertical box
-    gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);                // Add restart button to the vertical box
-    gtk_box_pack_start(GTK_BOX(vbox), menuButton, FALSE, FALSE, 0);                   // Add menu button to the vertical box
-    gtk_container_add(GTK_CONTAINER(gameWindow), vbox);                               // Add the vertical box to the game window
+    gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(vbox), menuButton, FALSE, FALSE, 0);
 
-    // Centralised restart and menu buttons
+    gtk_container_add(GTK_CONTAINER(gameWindow), vbox);
+
+    // centralised restart and menu buttons
     gtk_widget_set_halign(vbox, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(vbox, GTK_ALIGN_CENTER);
 
     // Exit program when window closed
     g_signal_connect(gameWindow, "destroy", G_CALLBACK(gtk_main_quit), NULL);
 
-    // Display the game window (two player mode) with all widgets
-    gtk_widget_show_all(gameWindow); 
-
+    gtk_widget_show_all(gameWindow);
     apply_css(); // Apply CSS styles
 }
 
-// Create 3x3 Tic Tac Toe Board for two player mode
-GtkWidget *create_board2P()
+// Create 3x3 Tic Tac Toe Board
+GtkWidget *create_board()
 {
-    GtkWidget *gridContainer = gtk_grid_new(); // Create a new grid container for the Tic Tac Toe board    
-    gtk_widget_set_name(gridContainer, "gridContainer"); // Set gridContainer as id "gridContainer" for CSS styling
+    GtkWidget *gridContainer = gtk_grid_new();
+    gtk_widget_set_name(gridContainer, "gridContainer");
 
     // Create buttons for each cell in the grid
-    for (int i = 0; i < SIZE; i++) // Loop through each row in the grid
+    for (int i = 0; i < SIZE; i++)
     {
-        for (int j = 0; j < SIZE; j++) // Loop through each column in the grid                     
+        for (int j = 0; j < SIZE; j++)
         {
-            buttons[i][j] = gtk_button_new_with_label(""); // Create board buttons with empty label
-            g_signal_connect(buttons[i][j], "clicked", G_CALLBACK(board_button_clicked2P), GINT_TO_POINTER(i * SIZE + j)); // Calls for board_button_clicked function when a button is clicked
-            gtk_grid_attach(GTK_GRID(gridContainer), buttons[i][j], j, i, 1, 1); // Attach the buttons to the grid container
-            gtk_widget_set_size_request(buttons[i][j], 100, 100); // Set board button size as width: 100, height: 100
+            buttons[i][j] = gtk_button_new_with_label(""); // Empty label initially
+            g_signal_connect(buttons[i][j], "clicked", G_CALLBACK(on_button_clicked), GINT_TO_POINTER(i * SIZE + j));
+            gtk_grid_attach(GTK_GRID(gridContainer), buttons[i][j], j, i, 1, 1);
+            gtk_widget_set_size_request(buttons[i][j], 100, 100); // Set button size
         }
     }
 
     // Set the drawing area to draw grid lines
-    grid = gtk_drawing_area_new();                                      // Create a new drawing area for the grid
-    gtk_widget_set_size_request(grid, 300, 300);                        // Set size of the drawing area as width: 300, height: 300
-    gtk_grid_attach(GTK_GRID(gridContainer), grid, 0, 0, SIZE, SIZE);   // Attach the drawing area to the grid container
-    gtk_widget_set_name(grid, "grid");                                  // Set grid as id "grid" for CSS styling
-    g_signal_connect(grid, "draw", G_CALLBACK(draw_grid), NULL);        // Calls for draw_grid function to draw grid lines
+    grid = gtk_drawing_area_new();
+    gtk_widget_set_size_request(grid, 300, 300); // Set size of the drawing area
+    gtk_grid_attach(GTK_GRID(gridContainer), grid, 0, 0, SIZE, SIZE);
+    gtk_widget_set_name(grid, "grid");
+    g_signal_connect(grid, "draw", G_CALLBACK(draw_grid), NULL);
 
     // centralised tic tac toe board
-    gtk_widget_set_halign(gridContainer, GTK_ALIGN_CENTER);             // Center the grid horizontally
-    gtk_widget_set_valign(gridContainer, GTK_ALIGN_CENTER);             // Center the grid vertically
+    gtk_widget_set_halign(gridContainer, GTK_ALIGN_CENTER);
+    gtk_widget_set_valign(gridContainer, GTK_ALIGN_CENTER);
 
-    // Return the grid container
-    return gridContainer; 
+    return gridContainer;
 }
 
-// Draw grid lines for Tic Tac Toe board
+// Draw grid lines
 static gboolean draw_grid(GtkWidget *widget, cairo_t *cr, gpointer data)
 {
-    // Set the color and width for the grid lines
-    cairo_set_source_rgb(cr, 0, 0, 0);      // Set the color of the grid lines as black
-    cairo_set_line_width(cr, 2);            // Set the width of the grid lines as 2
+    // Set black color for grids
+    cairo_set_source_rgb(cr, 0, 0, 0);
+    cairo_set_line_width(cr, 2);
 
-    // Set vertical lines for the grid
-    for (int i = 1; i < SIZE; i++)          // Loop through each column in the grid
+    // Draw vertical lines
+    for (int i = 1; i < SIZE; i++)
     {
-        cairo_move_to(cr, 100 * i, 0);      // Move the cursor starting point of the line
-        cairo_line_to(cr, 100 * i, 300);    // Move the cursor ending point of the line
+        cairo_move_to(cr, 100 * i, 0);
+        cairo_line_to(cr, 100 * i, 300);
     }
 
-    // Set horizontal lines for the grid
-    for (int i = 1; i < SIZE; i++)          // Loop through each row in the grid
+    // Draw horizontal lines
+    for (int i = 1; i < SIZE; i++)
     {
-        cairo_move_to(cr, 0, 100 * i);      // Move the cursor starting point of the line
-        cairo_line_to(cr, 300, 100 * i);    // Move the cursor ending point of the line
+        cairo_move_to(cr, 0, 100 * i);
+        cairo_line_to(cr, 300, 100 * i);
     }
- 
-    cairo_stroke(cr); // Draw the grid lines based on the starting and ending points marked
-    return FALSE; // Return false to stop the drawing process
+
+    // Stroke the lines to make them visible
+    cairo_stroke(cr);
+    return FALSE;
 }
 
 // Initialize game
@@ -320,27 +312,27 @@ void init_game()
 {
     currentPlayer = 1; // Player 1 starts
     game_active = 1;   // Game is active
-    for (int i = 0; i < SIZE; i++) // Loop through each row in the grid
+    for (int i = 0; i < SIZE; i++)
     {
-        for (int j = 0; j < SIZE; j++) // Loop through each column in the grid
+        for (int j = 0; j < SIZE; j++)
         {
-            board[i][j] = 0; // Set the board state as empty
-            gtk_button_set_label(GTK_BUTTON(buttons[i][j]), ""); // Set board button label as empty
+            board[i][j] = 0; // Reset board
+            gtk_button_set_label(GTK_BUTTON(buttons[i][j]), "");
         }
     }
-    gtk_label_set_text(GTK_LABEL(label), "Player 1 (X) Turn");  // Set the label text as "Player 1 (X) Turn"
-    apply_css();                                                // Apply CSS 
+    gtk_label_set_text(GTK_LABEL(label), "Player 1 (X) Turn");
+    apply_css(); // Apply CSS 
 
 }
 
-// Board button is clicked for two player mode
-void board_button_clicked2P(GtkWidget *xoButton, gpointer data)
+// Button of the grid is clicked
+void on_button_clicked(GtkWidget *xoButton, gpointer data)
 {
-    gtk_widget_set_name(xoButton, "xoButton");                  // Set the symbol button as id "xoButton" for CSS styling
+    gtk_widget_set_name(xoButton, "xoButton"); // Set a name for CSS styling
     if (!game_active)
         return; // Ignore clicks if game is over
 
-    int index = GPOINTER_TO_INT(data); // Get the index of the button clicked
+    int index = GPOINTER_TO_INT(data);
     int row = index / SIZE; // Calculate row number
     int col = index % SIZE; // Calculate column number
 
@@ -349,131 +341,125 @@ void board_button_clicked2P(GtkWidget *xoButton, gpointer data)
         play_sound_effect(&click_music); // Sound effect when a box is ticked
         board[row][col] = currentPlayer; // mark the board
 
-        // Mark the board button with X or O based on the current player
+        // Set the button label directly
         gtk_button_set_label(GTK_BUTTON(buttons[row][col]), (currentPlayer == 1) ? "X" : "O");
 
-        
-        gtk_widget_set_name(buttons[row][col], "xoButton"); // Use button id "xoButton" for CSS styling
+        // Set a name for the button for CSS styling
+        gtk_widget_set_name(buttons[row][col], "xoButton"); // Use the button's name
 
-        check_winner2P(); // Check for a winner
-        check_tie2P();    // Check for a tie
+        check_winner();
+        check_tie();
 
         if (game_active)
-        { // Only switch turn if game is still active (game state: 0 for inactive, 1 for active)
+        { // Only switch turn if game is still active
             currentPlayer = (currentPlayer == 1) ? 2 : 1;
-            gtk_label_set_text(GTK_LABEL(label), (currentPlayer == 1) ? "Player 1 (X) Turn" : "Player 2 (O) Turn"); // Update turn label to show the current's player turn
+            gtk_label_set_text(GTK_LABEL(label), (currentPlayer == 1) ? "Player 1 (X) Turn" : "Player 2 (O) Turn");
         }
     }
 }
 
-// Check for a winner for two player mode
-int check_winner2P()
+// Check for a winner
+int check_winner()
 {
     // Check rows and columns
-    for (int i = 0; i < SIZE; i++) // Loop 3 times to check each row & column (0, 1, 2)
-    { 
-        // Check row's cells
-        if (board[i][0] == board[i][1] && board[i][1] == board[i][2] && board[i][0] != 0) // Check if three cells in the row have the same symbol (X/O) marked & is not empty
+    for (int i = 0; i < SIZE; i++)
+    {
+        // check rows
+        if (board[i][0] == board[i][1] && board[i][1] == board[i][2] && board[i][0] != 0)
         {
-            game_active = 0; // Stop the game (Game state inactive)                                                                                     
-            gtk_label_set_text(GTK_LABEL(label), (board[i][0] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!"); // Anounce winner based on the player's mark (X or O)
+            game_active = 0;                                                                                        // Stop the game
+            gtk_label_set_text(GTK_LABEL(label), (board[i][0] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!"); // anounce winner
             update_scoreboard((board[i][0] == 1) ? 1 : 2); // Update scoreboard for winner
 
-            // Return the score based on the player's mark (X or O)
             if (board[i][0] == 1)
             {
-                return -10; // Return -10 if player 1 wins
+                return -10;
             }
             else
             {
-                return 10; // Return 10 if player 2 wins
+                return 10;
             }
         }
-        // Check column's cells
-        if (board[0][i] == board[1][i] && board[1][i] == board[2][i] && board[0][i] != 0) // Check if three cells in the column have the same symbol (X/O) marked & is not empty
+        // check columns
+        if (board[0][i] == board[1][i] && board[1][i] == board[2][i] && board[0][i] != 0)
         {
-            game_active = 0; // Stop the game (Game state inactive)
-            gtk_label_set_text(GTK_LABEL(label), (board[0][i] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!"); // Announce winner based on the player's mark (X or O)
+            game_active = 0; // Stop the game
+            gtk_label_set_text(GTK_LABEL(label), (board[0][i] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!");
             update_scoreboard((board[0][i] == 1) ? 1 : 2); // Update scoreboard for winner
 
-            // Return the score based on the player's mark (X or O)
             if (board[i][0] == 1)
             {
-                return -10; // Return -10 if player 1 wins
+                return -10;
             }
             else
             {
-                return 10; // Return 10 if player 2 wins
+                return 10;
             }
         }
     }
 
-    // Check first diagonal's cell (top-left to bottom-right)
-    if (board[0][0] == board[1][1] && board[1][1] == board[2][2] && board[0][0] != 0) // // Check if three cells in the diagonal have the same symbol marked and not empty
+    // Check diagonals
+    if (board[0][0] == board[1][1] && board[1][1] == board[2][2] && board[0][0] != 0)
     {
         game_active = 0; // Stop the game
-        gtk_label_set_text(GTK_LABEL(label), (board[0][0] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!"); // Anounce winner based on the player's mark (X or O)
+        gtk_label_set_text(GTK_LABEL(label), (board[0][0] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!");
         update_scoreboard((board[0][0] == 1) ? 1 : 2); // Update scoreboard for winner
 
-        // Return the score based on the player's mark (X or O)
         if (board[0][0] == 1)
         {
-            return -10; // Return -10 if player 1 wins
+            return -10;
         }
         else
         {
-            return 10; // Return 10 if player 2 wins
+            return 10;
         }
     }
-    // Check second diagonal's cell (top-right to bottom-left)
     if (board[0][2] == board[1][1] && board[1][1] == board[2][0] && board[0][2] != 0)
     {
         game_active = 0; // Stop the game
-        gtk_label_set_text(GTK_LABEL(label), (board[0][2] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!"); // Anounce winner based on the player's mark (X or O)
+        gtk_label_set_text(GTK_LABEL(label), (board[0][2] == 1) ? "Player 1 (X) Wins!" : "Player 2 (O) Wins!");
         update_scoreboard((board[0][2] == 1) ? 1 : 2); // Update scoreboard for winner
 
-        // Return the score based on the player's mark (X or O)
         if (board[0][2] == 1)
         {
-            return -10; // Return -10 if player 1 wins
+            return -10;
         }
         else
         {
-            return 10; // Return 10 if player 2 wins
+            return 10;
         }
     }
 
-    return 0; // Return 0 if no winner
+    return 0;
 }
 
-// Check for a tie for two player mode
-int check_tie2P()
+// check for tie
+int check_tie()
 {
-    int space = 9; // Total number of cells in the grid
+    int space = 9;
 
-    // Exit if game is inactive (game state: 0 for inative, 1 for active)
     if (!game_active)
-        return space; // Return the total number of cells in the grid
+        return space;
 
     // Checks for non empty cell
-    for (int i = 0; i < SIZE; i++) // Loop through each row in the grid
-    {// Loop through each column in the grid
+    for (int i = 0; i < SIZE; i++)
+    {
         for (int j = 0; j < SIZE; j++)
         {
-            if (board[i][j] != 0) // Check if cell is marked
+            if (board[i][j] != 0)
             {
-                space -= 1; // Reduce number of empty cells available
+                space -= 1;
             }
         }
     }
-    // If all cells are filled and no winner
+    // Scenario: tie
     if (space == 0)
     { 
-        game_active = 0; // Stop the game (game state inactive)
-        gtk_label_set_text(GTK_LABEL(label), "It's a Tie!"); // Announce tie
+        game_active = 0; // Stop the game
+        gtk_label_set_text(GTK_LABEL(label), "It's a Tie!");
         update_scoreboard(3); // Update scoreboard for tie
     }
-    return space; // Return the number of empty cells
+    return space;
 }
 
 // Initialize Scoreboard
@@ -548,29 +534,28 @@ void reset_game()
     else
     play_music(&easy_music);
     play_sound_effect(&button_music);
-    init_game(); // Initialize the game
+    init_game();
     gtk_widget_queue_draw(grid); // Refresh drawing area
 }
 
-// Switch to two player mode window
+// Switch to the game window
 void two_player_button(GtkWidget *widget, gpointer data)
 {
     play_sound_effect(&button_music); // Sound effect when a button is pressed       
-    gtk_widget_hide(mainMenu); // Hide the main menu window
-    two_player_mode(); // Switch to two player mode window
-    init_game(); // Initialize the game
+    gtk_widget_hide(mainMenu);
+    two_player_mode();
+    init_game();
 }
 
-// Switch to one player mode window
 void one_player_button(GtkWidget *widget, gpointer data)
 {
     play_sound_effect(&button_music); // Sound effect when a button is pressed       
-    gtk_widget_hide(mainMenu); // Hide the main menu window
-    diffsel(); // Switch to difficulty select window
+    gtk_widget_hide(mainMenu); //hides the main menu window 
+    diffsel(); //opens the difficulty select window 
 }
 
-// Switch back to the main menu window from one player mode
-void mainmenu2P_button(GtkWidget *widget, gpointer data)
+// Switch back to the main menu
+void main_menu_button(GtkWidget *widget, gpointer data)
 {
     choice = 0;
     play_sound_effect(&button_music); // Sound effect when a button is pressed       
@@ -578,7 +563,7 @@ void mainmenu2P_button(GtkWidget *widget, gpointer data)
     main_menu();
 }
 
-// Dark mode
+// dark mode
 void toggle_dark_mode()
 {
     is_dark_mode = !is_dark_mode; // Toggle the dark mode state
@@ -725,47 +710,48 @@ int minimax(int depth,int alpha,int beta, int max)
 
 void one_player_mode()
 {
-    // Set up the one player game window
-    gameWindow = gtk_window_new(GTK_WINDOW_TOPLEVEL);                           // Create a new window for the two player mode game
-    gtk_window_set_title(GTK_WINDOW(gameWindow), "Tic Tac Toe");                // Set the title of the window as Tic Tac Toe
-    gtk_window_set_default_size(GTK_WINDOW(gameWindow), 600, 800);              // Set the window size as width: 600, height: 800
-    gtk_window_set_resizable(GTK_WINDOW(gameWindow), FALSE);                    // Disable window resizing 
-    gtk_widget_set_name(gameWindow, "playWindow");                              // Set gameWindow as id "playWindow" for CSS styling
+    // Set up the two player game window
+    gameWindow = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    gtk_window_set_title(GTK_WINDOW(gameWindow), "TIC TAC TOE");
+    gtk_window_set_default_size(GTK_WINDOW(gameWindow), 600, 800);
+    gtk_window_set_resizable(GTK_WINDOW(gameWindow), FALSE);
+    gtk_widget_set_name(gameWindow, "playWindow");
 
-    // Create a vertical box to hold the widgets
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);
+    // gtk_widget_set_name(vbox, "vbox");
 
     // Create header label and player's turn label
-    GtkWidget *headerLabel = gtk_label_new("1P Mode");                          // Create a label with the text "1P Mode"
-    gtk_widget_set_name(headerLabel, "header");                                 // Set headerLabel as id "header" for CSS styling
-    label = gtk_label_new("How good are you?");                                 // Create a label with the text "Player 1 (X) Turn"
-    gtk_widget_set_name(label, "turnText");                                     // Set label as id "turnText" for CSS styling
+    GtkWidget *headerLabel = gtk_label_new("1P Mode");
+    gtk_widget_set_name(headerLabel, "header");
+    label = gtk_label_new("How good are you?");
+    gtk_widget_set_name(label, "turnText");
 
-    gtk_box_pack_start(GTK_BOX(vbox), headerLabel, FALSE, FALSE, 0);            // Add header label to the vertical box
-    gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);                  // Add label to the vertical box
+    gtk_box_pack_start(GTK_BOX(vbox), headerLabel, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);
 
     // Initialize Scoreboard
     init_scoreboard(vbox);
 
     // Create the 3x3 game board
     GtkWidget *gridContainer = create_board1P();
-    gtk_widget_set_name(gridContainer, "gridContainer");                              // Set gridContainer as id "gridContainer" for CSS styling
+    gtk_widget_set_name(gridContainer, "gridContainer");
 
     // Centeralised gameboard
     gtk_box_pack_start(GTK_BOX(vbox), gridContainer, TRUE, TRUE, 0);
 
     // Add restart and menu buttons
-    GtkWidget *restartButton = gtk_button_new_with_label("Restart");                  // Create a restart button with the label "Restart"
-    gtk_widget_set_name(restartButton, "restartButton");                              // Set a name for CSS styling
-    g_signal_connect(restartButton, "clicked", G_CALLBACK(reset_game), NULL);         // Calls for reset_game function when restartButton is clicked
+    GtkWidget *restartButton = gtk_button_new_with_label("Restart");
+    gtk_widget_set_name(restartButton, "restartButton"); // Set a name for CSS styling
+    g_signal_connect(restartButton, "clicked", G_CALLBACK(reset_game), NULL);
 
-    GtkWidget *mainmenu1P = gtk_button_new_with_label("Back to Menu");                // Create a mainmenu1P button with the label "Back to Menu"
-    gtk_widget_set_name(mainmenu1P, "menuButton");                                    // Set mainmenu1P button as id "menuButton" for CSS styling
-    g_signal_connect(mainmenu1P, "clicked", G_CALLBACK(mainmenu2P_button), NULL);     // Calls for mainmenu2P_button when mainmenu1P is clicked
+    GtkWidget *mainmenu1P = gtk_button_new_with_label("Back to Menu");
+    gtk_widget_set_name(mainmenu1P, "menuButton"); // Set a name for CSS styling
+    g_signal_connect(mainmenu1P, "clicked", G_CALLBACK(main_menu_button), NULL); //cb
 
-    gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);                // Add restart button to the vertical box
-    gtk_box_pack_start(GTK_BOX(vbox), mainmenu1P, FALSE, FALSE, 0);                   // Add menu button to the vertical box
-    gtk_container_add(GTK_CONTAINER(gameWindow), vbox);                               // Add the vertical box to the game window
+    gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(vbox), mainmenu1P, FALSE, FALSE, 0);
+
+    gtk_container_add(GTK_CONTAINER(gameWindow), vbox);
 
     // centralised restart and menu buttons
     gtk_widget_set_halign(vbox, GTK_ALIGN_CENTER);
@@ -782,38 +768,37 @@ void one_player_mode()
 // Create 3x3 Tic Tac Toe Board
 GtkWidget *create_board1P()
 {
-    GtkWidget *gridContainer = gtk_grid_new(); // Create a new grid container for the Tic Tac Toe board    
-    gtk_widget_set_name(gridContainer, "gridContainer"); // Set gridContainer as id "gridContainer" for CSS styling
+    GtkWidget *gridContainer = gtk_grid_new();
+    gtk_widget_set_name(gridContainer, "gridContainer");
 
     // Create buttons for each cell in the grid
-    for (int i = 0; i < SIZE; i++) // Loop through each row in the grid
+    for (int i = 0; i < SIZE; i++)
     {
-        for (int j = 0; j < SIZE; j++) // Loop through each column in the grid                     
+        for (int j = 0; j < SIZE; j++)
         {
-            buttons[i][j] = gtk_button_new_with_label(""); // Create board buttons with empty label
-            g_signal_connect(buttons[i][j], "clicked", G_CALLBACK(board_button_clicked1P), GINT_TO_POINTER(i * SIZE + j)); // Calls for board_button_clicked function when a button is clicked
-            gtk_grid_attach(GTK_GRID(gridContainer), buttons[i][j], j, i, 1, 1); // Attach the buttons to the grid container
-            gtk_widget_set_size_request(buttons[i][j], 100, 100); // Set board button size as width: 100, height: 100
+            buttons[i][j] = gtk_button_new_with_label(""); // Empty label initially
+            g_signal_connect(buttons[i][j], "clicked", G_CALLBACK(on_button_clicked1P), GINT_TO_POINTER(i * SIZE + j));
+            gtk_grid_attach(GTK_GRID(gridContainer), buttons[i][j], j, i, 1, 1);
+            gtk_widget_set_size_request(buttons[i][j], 100, 100); // Set button size
         }
     }
 
     // Set the drawing area to draw grid lines
-    grid = gtk_drawing_area_new();                                      // Create a new drawing area for the grid
-    gtk_widget_set_size_request(grid, 300, 300);                        // Set size of the drawing area as width: 300, height: 300
-    gtk_grid_attach(GTK_GRID(gridContainer), grid, 0, 0, SIZE, SIZE);   // Attach the drawing area to the grid container
-    gtk_widget_set_name(grid, "grid");                                  // Set grid as id "grid" for CSS styling
-    g_signal_connect(grid, "draw", G_CALLBACK(draw_grid), NULL);        // Calls for draw_grid function to draw grid lines
+    grid = gtk_drawing_area_new();
+    gtk_widget_set_size_request(grid, 300, 300); // Set size of the drawing area
+    gtk_grid_attach(GTK_GRID(gridContainer), grid, 0, 0, SIZE, SIZE);
+    gtk_widget_set_name(grid, "grid");
+    g_signal_connect(grid, "draw", G_CALLBACK(draw_grid), NULL);
 
     // centralised tic tac toe board
-    gtk_widget_set_halign(gridContainer, GTK_ALIGN_CENTER);             // Center the grid horizontally
-    gtk_widget_set_valign(gridContainer, GTK_ALIGN_CENTER);             // Center the grid vertically
+    gtk_widget_set_halign(gridContainer, GTK_ALIGN_CENTER);
+    gtk_widget_set_valign(gridContainer, GTK_ALIGN_CENTER);
 
-    // Return the grid container
-    return gridContainer; 
+    return gridContainer;
 }
 
 // Button of the grid is clicked
-void board_button_clicked1P(GtkWidget *xoButton, gpointer data)
+void on_button_clicked1P(GtkWidget *xoButton, gpointer data)
 {
     gtk_widget_set_name(xoButton, "xoButton"); // Set a name for CSS styling
     if (!game_active)
@@ -834,8 +819,8 @@ void board_button_clicked1P(GtkWidget *xoButton, gpointer data)
         // Set a name for the button for CSS styling
         gtk_widget_set_name(buttons[row][col], "xoButton"); // Use the button's name
 
-        check_winner2P();
-        check_tie2P();
+        check_winner();
+        check_tie();
 
         if (game_active)
         { // Only switch turn if game is still active
@@ -883,91 +868,90 @@ void AImove()
         // Set a name for the button for CSS styling
         gtk_widget_set_name(buttons[row][col], "xoButton"); // Use the button's name
 
-        check_winner2P(); //check if anyone has won 
-        check_tie2P(); //check for tie 
+        check_winner(); //check if anyone has won 
+        check_tie(); //check for tie 
 
 }
 }
 
-// Check for a winner for one player mode
-int check_winner1P()
+int check_winner1P() //minimax uss this to check for winner without prematurely ending the game 
 {
-    int status = 0;
+    int status = 0; //initialise variable 
     for (int i = 0; i < 3; i++)
     {
-        if (board[i][0] != 0 && board[i][1] != 0 && board[i][2] != 0)
+        if (board[i][0] != 0 && board[i][1] != 0 && board[i][2] != 0) //checks if the row is not empty
         {
-            if (board[i][0] == 1 && board[i][1] == 1 && board[i][2] == 1) // check row //
+            if (board[i][0] == 1 && board[i][1] == 1 && board[i][2] == 1) //if all the space = 1
             {
-                status = -10;
+                status = -10; //Player wins
             }
-            else if (board[i][0] == 2 && board[i][1] == 2 && board[i][2] == 2)
+            else if (board[i][0] == 2 && board[i][1] == 2 && board[i][2] == 2) //if all spaces = 2
             {
-                status = 10;
+                status = 10; //CPU wins 
             }
         }
-        if (board[0][i] != 0 && board[1][i] != 0 && board[2][i] != 0)
+        if (board[0][i] != 0 && board[1][i] != 0 && board[2][i] != 0) //check if the column is not empty
         {
-            if (board[0][i] == 1 && board[1][i] == 1 && board[2][i] == 1) // check column //
+            if (board[0][i] == 1 && board[1][i] == 1 && board[2][i] == 1) //if all space = 1
             {
-                status = -10;                
+                status = -10; //Player wins     
             }
-            else if (board[0][i] == 2 && board[1][i] == 2 && board[2][i] == 2)
+            else if (board[0][i] == 2 && board[1][i] == 2 && board[2][i] == 2) //if all spaces = 2
             {
-                status = 10;
+                status = 10; //CPU wins
             }
         }
     }
 
-    if (board[0][0] != 0 && board[1][1] != 0 && board[2][2] != 0)
+    if (board[0][0] != 0 && board[1][1] != 0 && board[2][2] != 0) //diagonal is mepty
     {
-        if (board[0][0] == 1 && board[1][1] == 1 && board[2][2] == 1) // check diagonal //
+        if (board[0][0] == 1 && board[1][1] == 1 && board[2][2] == 1) //if all the space = 1
         {
-            status = -10;
+            status = -10; //Player wins 
           
         }
-        else if (board[0][0] == 2 && board[1][1] == 2 && board[2][2] == 2)
+        else if (board[0][0] == 2 && board[1][1] == 2 && board[2][2] == 2) //if all the space = 2
         {
-            status = 10;
+            status = 10; //CPU wins 
         }
     }
-    if (board[0][2] != 0 && board[1][1] != 0 && board[2][0] != 0)
+    if (board[0][2] != 0 && board[1][1] != 0 && board[2][0] != 0) //checks the other diagonal 
     {
-        if (board[0][2] == 1 && board[1][1] == 1 && board[2][0] == 1) // check diagonal //
+        if (board[0][2] == 1 && board[1][1] == 1 && board[2][0] == 1) //if all the space = 1
         {
-            status = -10;
+            status = -10; //Player wins
    
         }
-        else if (board[0][2] == 2 && board[1][1] == 2 && board[2][0] == 2)
+        else if (board[0][2] == 2 && board[1][1] == 2 && board[2][0] == 2) //if all the space = 2
         {
-            status = 10;
+            status = 10; //CPU wins
         }
     }
-    return status;
+    return status; //returns the score 
 }
 
 // check for tie
-int check_tie1P()
+int check_tie1P() //minimax uses this to check for tie without prematurely endign the game
 {
-    int space = 9;
+    int space = 9; //9 total space on the board at the start
     // Checks for non empty cell
-    for (int i = 0; i < SIZE; i++)
+    for (int i = 0; i < SIZE; i++) //loops through rows
     {
-        for (int j = 0; j < SIZE; j++)
+        for (int j = 0; j < SIZE; j++) //loop through columns 
         {
-            if (board[i][j] != 0)
+            if (board[i][j] != 0) //if the space is not empty 
             {
-                space = space - 1;
+                space = space - 1; //reduce the space count by 1
             }
         }
     }
-    return space;
+    return space; //return the value of space
 }
 
 void randmove(int *row,int *col)
 {
-    int randrow,randcol,availmoves_index,board_button_index,count;
-    count =0;
+    int randrow,randcol,availmoves_index,board_index,count; //delaring variables
+    count =0; //initialise count to 0
     for (int i = 0; i < SIZE; i++) //loops thtough each row
     {
         for (int j = 0; j < SIZE; j++) //loops thourgh each col
@@ -981,9 +965,9 @@ void randmove(int *row,int *col)
     }   
 
     availmoves_index=rand()%count; //choose a random number within the range of empty spaces left
-    board_button_index = availmoves[availmoves_index]; //retrives the flattened index from the array 
-    randrow = board_button_index/SIZE; //flattened index is converted back to 2d index i and j
-    randcol = board_button_index%SIZE;  
+    board_index = availmoves[availmoves_index]; //retrives the flattened index from the array 
+    randrow = board_index/SIZE; //flattened index is converted back to 2d index i and j
+    randcol = board_index%SIZE;  
 
     *row=randrow;  //the index is then passed to pointer variables to return the values to be used in another function
     *col=randcol;
@@ -992,8 +976,7 @@ void randmove(int *row,int *col)
 
 void diffsel()
 {
-    // window set-up
-    diffMenu = gtk_window_new(GTK_WINDOW_TOPLEVEL);
+    diffMenu = gtk_window_new(GTK_WINDOW_TOPLEVEL); 
     gtk_window_set_title(GTK_WINDOW(diffMenu), "Tic Tac Toe");
     gtk_window_set_default_size(GTK_WINDOW(diffMenu), 600, 800);
     gtk_window_set_resizable(GTK_WINDOW(diffMenu), FALSE);
@@ -1053,47 +1036,43 @@ void diffsel()
 
 void easymode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&easy_music);
+    play_music(&easy_music); //plays musci when easy mode is selected
     play_sound_effect(&button_music); // Sound effect when a button is pressed        
-    choiceptr=&choice;
-    *choiceptr=1; 
-    gtk_widget_hide(diffMenu);   
-    one_player_mode();
-
-    
+    choiceptr=&choice; //assigns pointer variable to choice
+    *choiceptr=1; //choice is set to 1
+    gtk_widget_hide(diffMenu); //hides difficlty menu
+    one_player_mode(); //opens one player window
 }
 
 void hardmode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&hard_music);    
+    play_music(&hard_music); //plays hard music   
     play_sound_effect(&button_music); // Sound effect when a button is pressed       
-    choiceptr=&choice;
-    *choiceptr=3;
-    gtk_widget_hide(diffMenu);
-    one_player_mode();
+    choiceptr=&choice; //assigns pointer to variable 
+    *choiceptr=3; //set choice to 3
+    gtk_widget_hide(diffMenu); //hides difficulty menu
+    one_player_mode(); //opens one player window
 }
 
 void impossiblemode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&impossible_music);       
+    play_music(&impossible_music); //plays impossible music     
     play_sound_effect(&button_music); // Sound effect when a button is pressed   
-    choiceptr=&choice;
-    *choiceptr=4;
-    gtk_widget_hide(diffMenu);
-    one_player_mode();
+    choiceptr=&choice; //assigns pointer to variable 
+    *choiceptr=4; //set variable to 4
+    gtk_widget_hide(diffMenu); //hides difficulty menu 
+    one_player_mode(); //opens one player window 
 }
 
 void mainmenu1P_button(GtkWidget *widget, gpointer data)
 {
-    choiceptr=&choice;
-    choice =0;
+    choiceptr=&choice; //assigns pointer to variable 
+    choice =0; //
     play_sound_effect(&button_music); // Sound effect when a button is pressed    
-    gtk_widget_hide(diffMenu);
-    gtk_widget_hide(gameWindow);
-    main_menu();
+    gtk_widget_hide(diffMenu); //hides difficulty menu 
+    main_menu(); //opens main menu
 }
 
-//*************************Music TESTING******************************** */
 // Initialize MiniAudio
 void init_audio() 
 {
@@ -1228,5 +1207,3 @@ void mute_music()
     }
 }
 
-/************************************************************************/
-/************************************************************************/
