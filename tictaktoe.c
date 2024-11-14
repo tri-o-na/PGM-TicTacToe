@@ -135,46 +135,43 @@ void main_menu()
     GtkWidget *twoPlayerButton = gtk_button_new_with_label("Two Player");       // Create a two player mode button with label "Two Player"
     gtk_widget_set_name(twoPlayerButton, "twoPlayerButton");                    // Set twoPlayerButton as id "twoPlayerButton" for CSS styling
 
-    // Create a vertical box to hold the widgets
-    GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);
-
     // Create toggle button for dark mode
     GtkWidget *darkModeButton = gtk_button_new();
-    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
-    gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon);                 // Set the icon image for the button
-    gtk_widget_set_name(darkModeButton, "darkModeButton");                      // Set darkModeButton as id "darkModeButton" for CSS styling
+    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON);    // Create icon image for dark mode button
+    gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon);                                         // Set the icon image for the button
+    gtk_widget_set_name(darkModeButton, "darkModeButton");                                              // Set darkModeButton as id "darkModeButton" for CSS styling
 
     // Create sound button with icon
     GtkWidget *soundButton = gtk_button_new();
-    GtkWidget *soundIcon = gtk_image_new_from_icon_name("audio-volume-high", GTK_ICON_SIZE_BUTTON); // Create icon image for sound button
-    gtk_button_set_image(GTK_BUTTON(soundButton), soundIcon);                                       // Set the icon image for the button
-    gtk_widget_set_name(soundButton, "soundButton");                                                // Set soundButton as id "soundButton" for CSS styling
+    GtkWidget *soundIcon = gtk_image_new_from_icon_name("audio-volume-high", GTK_ICON_SIZE_BUTTON);     // Create icon image for sound button
+    gtk_button_set_image(GTK_BUTTON(soundButton), soundIcon);                                           // Set the icon image for the button
+    gtk_widget_set_name(soundButton, "soundButton");                                                    // Set soundButton as id "soundButton" for CSS styling
 
-    g_signal_connect(onePlayerButton, "clicked", G_CALLBACK(one_player_button), NULL);              // Calls for one_player_button function when onePlayerButton is clicked
-    g_signal_connect(twoPlayerButton, "clicked", G_CALLBACK(two_player_button), NULL);              // Calls for two_player_button function when twoPlayerButton is clicked
-    g_signal_connect(darkModeButton, "clicked", G_CALLBACK(dark_mode_button), NULL);                // Calls for dark_mode_button function when darkModeButton is clicked
-    g_signal_connect(soundButton, "clicked", G_CALLBACK(mute_music), NULL);                         // Calls for mute_music function when darkModeButton is clicked
+    g_signal_connect(onePlayerButton, "clicked", G_CALLBACK(one_player_button), NULL);                  // Calls for one_player_button function when onePlayerButton is clicked
+    g_signal_connect(twoPlayerButton, "clicked", G_CALLBACK(two_player_button), NULL);                  // Calls for two_player_button function when twoPlayerButton is clicked
+    g_signal_connect(darkModeButton, "clicked", G_CALLBACK(dark_mode_button), NULL);                    // Calls for dark_mode_button function when darkModeButton is clicked
+    g_signal_connect(soundButton, "clicked", G_CALLBACK(mute_music), NULL);                             // Calls for mute_music function when darkModeButton is clicked
 
     // Create a GtkGrid for layout
     GtkWidget *grid = gtk_grid_new();
-    gtk_widget_set_halign(grid, GTK_ALIGN_CENTER); // Center the grid horizontally in the window
-    gtk_widget_set_valign(grid, GTK_ALIGN_CENTER); // Center the grid vertically in the window
+    gtk_widget_set_halign(grid, GTK_ALIGN_CENTER);                // Center grid horizontally in the window
+    gtk_widget_set_valign(grid, GTK_ALIGN_CENTER);                // Center  grid vertically in the window
 
     // Set row and column spacing
-    gtk_grid_set_row_spacing(GTK_GRID(grid), 20);    // Add 20 pixels of space between rows
-    gtk_grid_set_column_spacing(GTK_GRID(grid), 20); // Add 20 pixels of space between columns
+    gtk_grid_set_row_spacing(GTK_GRID(grid), 20);                 // Add 20 pixels of space between rows
+    gtk_grid_set_column_spacing(GTK_GRID(grid), 20);              // Add 20 pixels of space between columns
 
-    // Add the buttons to the grid
-    // Place the dark mode and sound buttons on the top-right corner of the grid (row 0)
-    gtk_grid_attach(GTK_GRID(grid), soundButton, 1, 0, 1, 1);    // Column 1, row 0
-    gtk_grid_attach(GTK_GRID(grid), darkModeButton, 2, 0, 1, 1); // Column 2, row 0
+    // Add buttons to the grid
+    // Place dark mode and sound buttons on the top-right corner of the grid (total size of each item 1 column, 1 row)
+    gtk_grid_attach(GTK_GRID(grid), soundButton, 1, 0, 1, 1);     // Column 1, row 0
+    gtk_grid_attach(GTK_GRID(grid), darkModeButton, 2, 0, 1, 1);  // Column 2, row 0
 
-    // Place the header label and other buttons in the center (starting from row 1)
-    gtk_grid_attach(GTK_GRID(grid), headerLabel, 0, 1, 3, 1);     // Span 3 columns (0,1,2)
-    gtk_grid_attach(GTK_GRID(grid), onePlayerButton, 0, 2, 3, 1); // Span 3 columns (0,1,2)
-    gtk_grid_attach(GTK_GRID(grid), twoPlayerButton, 0, 3, 3, 1); // Span 3 columns (0,1,2)
+    // Place header label and one & two player buttons in the center (total size of each item 3 columns, 1 row)
+    gtk_grid_attach(GTK_GRID(grid), headerLabel, 0, 1, 3, 1);      // Column 0, row 1 
+    gtk_grid_attach(GTK_GRID(grid), onePlayerButton, 0, 2, 3, 1);  // Column 0, row 2
+    gtk_grid_attach(GTK_GRID(grid), twoPlayerButton, 0, 3, 3, 1);  // Column 0, row 3
 
-    // Add the grid to the main window
+    // Add grid to the main window
     gtk_container_add(GTK_CONTAINER(mainMenu), grid);
 
     //Play Background music
