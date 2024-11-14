@@ -85,20 +85,20 @@ int bestmove(int *bestrow, int *bestcol);                                   // F
 // Apply CSS for styling
 void apply_css()
 {
-    GtkCssProvider *provider = gtk_css_provider_new(); // Create a new CSS provider
+    GtkCssProvider *provider = gtk_css_provider_new(); // Create new CSS provider
 
     // Load the main CSS
-    gtk_css_provider_load_from_path(provider, "tictaktoe.css", NULL);
-    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_USER);
+    gtk_css_provider_load_from_path(provider, "tictaktoe.css", NULL); // Load CSS from tictaktoe.css file
+    gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(provider), GTK_STYLE_PROVIDER_PRIORITY_USER); // Apply CSS provider to default screen based on user priority
 
-    // Load dark mode CSS if dark mode is active
+    // Load dark mode CSS if dark mode is on
     if (is_dark_mode)
     {
-        GtkCssProvider *dark_provider = gtk_css_provider_new();
-        gtk_css_provider_load_from_path(dark_provider, "darkmode.css", NULL);
-        gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(dark_provider), GTK_STYLE_PROVIDER_PRIORITY_USER);
+        GtkCssProvider *darkMode_provider = gtk_css_provider_new(); // Create new CSS provider
+        gtk_css_provider_load_from_path(darkMode_provider, "darkmode.css", NULL); // Load CSS from darkmode.css file
+        gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(darkMode_provider), GTK_STYLE_PROVIDER_PRIORITY_USER); // Apply CSS dark mode provider to default screen based on user priority
 
-        g_object_unref(dark_provider); // Release the dark provider
+        g_object_unref(darkMode_provider); // Release dark mode provider
     }
 
     g_object_unref(provider); // Release the main CSS provider
@@ -126,34 +126,34 @@ void main_menu()
     gtk_widget_set_name(mainMenu, "mainWindow");                                // Set mainMenu as id "mainWindow" for CSS styling
 
     // Create header label
-    GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");                      // Create a label with the text "TIC TAC TOE"
+    GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");                      // Create a label with "TIC TAC TOE"
     gtk_widget_set_name(headerLabel, "header");                                 // Set headerLabel as id "header" for CSS styling
 
     // Create buttons for player modes
-    GtkWidget *onePlayerButton = gtk_button_new_with_label("One Player");       // Create a one player mode button with the label "One Player"
+    GtkWidget *onePlayerButton = gtk_button_new_with_label("One Player");       // Create a one player mode button with label "One Player"
     gtk_widget_set_name(onePlayerButton, "onePlayerButton");                    // Set onePlayerButton as id "onePlayerButton" for CSS styling
-    GtkWidget *twoPlayerButton = gtk_button_new_with_label("Two Player");       // Create a two player mode button with the label "Two Player"
+    GtkWidget *twoPlayerButton = gtk_button_new_with_label("Two Player");       // Create a two player mode button with label "Two Player"
     gtk_widget_set_name(twoPlayerButton, "twoPlayerButton");                    // Set twoPlayerButton as id "twoPlayerButton" for CSS styling
 
     // Create a vertical box to hold the widgets
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);
 
-    // Create a toggle button for dark mode
+    // Create toggle button for dark mode
     GtkWidget *darkModeButton = gtk_button_new();
-    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON);
+    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
     gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon);                 // Set the icon image for the button
     gtk_widget_set_name(darkModeButton, "darkModeButton");                      // Set darkModeButton as id "darkModeButton" for CSS styling
 
     // Create sound button with icon
     GtkWidget *soundButton = gtk_button_new();
-    GtkWidget *soundIcon = gtk_image_new_from_icon_name("audio-volume-high", GTK_ICON_SIZE_BUTTON); // Use an appropriate icon name
+    GtkWidget *soundIcon = gtk_image_new_from_icon_name("audio-volume-high", GTK_ICON_SIZE_BUTTON); // Create icon image for sound button
     gtk_button_set_image(GTK_BUTTON(soundButton), soundIcon);                                       // Set the icon image for the button
-    gtk_widget_set_name(soundButton, "soundButton");                                                // Set a name for CSS styling
+    gtk_widget_set_name(soundButton, "soundButton");                                                // Set soundButton as id "soundButton" for CSS styling
 
     g_signal_connect(onePlayerButton, "clicked", G_CALLBACK(one_player_button), NULL);              // Calls for one_player_button function when onePlayerButton is clicked
     g_signal_connect(twoPlayerButton, "clicked", G_CALLBACK(two_player_button), NULL);              // Calls for two_player_button function when twoPlayerButton is clicked
     g_signal_connect(darkModeButton, "clicked", G_CALLBACK(dark_mode_button), NULL);                // Calls for dark_mode_button function when darkModeButton is clicked
-    g_signal_connect(soundButton, "clicked", G_CALLBACK(mute_music), NULL);                         //***create sound off/on button
+    g_signal_connect(soundButton, "clicked", G_CALLBACK(mute_music), NULL);                         // Calls for mute_music function when darkModeButton is clicked
 
     // Create a GtkGrid for layout
     GtkWidget *grid = gtk_grid_new();
@@ -209,8 +209,6 @@ void two_player_mode()
 
     // Create a vertical box to hold the widgets
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);    
-    
-    // gtk_widget_set_name(vbox, "vbox");
 
     // Create header label and player's turn label
     GtkWidget *headerLabel = gtk_label_new("TIC TAC TOE");                      // Create a label with the text "TIC TAC TOE"
@@ -239,7 +237,7 @@ void two_player_mode()
 
     GtkWidget *menuButton = gtk_button_new_with_label("Back to Menu");                // Create a menu button with the label "Back to Menu"
     gtk_widget_set_name(menuButton, "menuButton");                                    // Set menu button as id "menuButton" for CSS styling
-    g_signal_connect(menuButton, "clicked", G_CALLBACK(mainmenu2P_button), NULL);
+    g_signal_connect(menuButton, "clicked", G_CALLBACK(mainmenu2P_button), NULL);     // Calls for mainmenu2P_button when menuButton is clicked
 
     // Add restart and menu buttons to the vertical box
     gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);                // Add restart button to the vertical box
@@ -728,47 +726,46 @@ int minimax(int depth,int alpha,int beta, int max)
 void one_player_mode()
 {
     // Set up the one player game window
-    gameWindow = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(gameWindow), "TIC TAC TOE");
-    gtk_window_set_default_size(GTK_WINDOW(gameWindow), 600, 800);
-    gtk_window_set_resizable(GTK_WINDOW(gameWindow), FALSE);
-    gtk_widget_set_name(gameWindow, "playWindow");
+    gameWindow = gtk_window_new(GTK_WINDOW_TOPLEVEL);                           // Create a new window for the two player mode game
+    gtk_window_set_title(GTK_WINDOW(gameWindow), "Tic Tac Toe");                // Set the title of the window as Tic Tac Toe
+    gtk_window_set_default_size(GTK_WINDOW(gameWindow), 600, 800);              // Set the window size as width: 600, height: 800
+    gtk_window_set_resizable(GTK_WINDOW(gameWindow), FALSE);                    // Disable window resizing 
+    gtk_widget_set_name(gameWindow, "playWindow");                              // Set gameWindow as id "playWindow" for CSS styling
 
+    // Create a vertical box to hold the widgets
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 20);
-    // gtk_widget_set_name(vbox, "vbox");
 
     // Create header label and player's turn label
-    GtkWidget *headerLabel = gtk_label_new("1P Mode");
-    gtk_widget_set_name(headerLabel, "header");
-    label = gtk_label_new("How good are you?");
-    gtk_widget_set_name(label, "turnText");
+    GtkWidget *headerLabel = gtk_label_new("1P Mode");                          // Create a label with the text "1P Mode"
+    gtk_widget_set_name(headerLabel, "header");                                 // Set headerLabel as id "header" for CSS styling
+    label = gtk_label_new("How good are you?");                                 // Create a label with the text "Player 1 (X) Turn"
+    gtk_widget_set_name(label, "turnText");                                     // Set label as id "turnText" for CSS styling
 
-    gtk_box_pack_start(GTK_BOX(vbox), headerLabel, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(vbox), headerLabel, FALSE, FALSE, 0);            // Add header label to the vertical box
+    gtk_box_pack_start(GTK_BOX(vbox), label, FALSE, FALSE, 0);                  // Add label to the vertical box
 
     // Initialize Scoreboard
     init_scoreboard(vbox);
 
     // Create the 3x3 game board
     GtkWidget *gridContainer = create_board1P();
-    gtk_widget_set_name(gridContainer, "gridContainer");
+    gtk_widget_set_name(gridContainer, "gridContainer");                              // Set gridContainer as id "gridContainer" for CSS styling
 
     // Centeralised gameboard
     gtk_box_pack_start(GTK_BOX(vbox), gridContainer, TRUE, TRUE, 0);
 
     // Add restart and menu buttons
-    GtkWidget *restartButton = gtk_button_new_with_label("Restart");
-    gtk_widget_set_name(restartButton, "restartButton"); // Set a name for CSS styling
-    g_signal_connect(restartButton, "clicked", G_CALLBACK(reset_game), NULL);
+    GtkWidget *restartButton = gtk_button_new_with_label("Restart");                  // Create a restart button with the label "Restart"
+    gtk_widget_set_name(restartButton, "restartButton");                              // Set a name for CSS styling
+    g_signal_connect(restartButton, "clicked", G_CALLBACK(reset_game), NULL);         // Calls for reset_game function when restartButton is clicked
 
-    GtkWidget *mainmenu1P = gtk_button_new_with_label("Back to Menu");
-    gtk_widget_set_name(mainmenu1P, "menuButton"); // Set a name for CSS styling
-    g_signal_connect(mainmenu1P, "clicked", G_CALLBACK(mainmenu2P_button), NULL); //cb
+    GtkWidget *mainmenu1P = gtk_button_new_with_label("Back to Menu");                // Create a mainmenu1P button with the label "Back to Menu"
+    gtk_widget_set_name(mainmenu1P, "menuButton");                                    // Set mainmenu1P button as id "menuButton" for CSS styling
+    g_signal_connect(mainmenu1P, "clicked", G_CALLBACK(mainmenu2P_button), NULL);     // Calls for mainmenu2P_button when mainmenu1P is clicked
 
-    gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);
-    gtk_box_pack_start(GTK_BOX(vbox), mainmenu1P, FALSE, FALSE, 0);
-
-    gtk_container_add(GTK_CONTAINER(gameWindow), vbox);
+    gtk_box_pack_start(GTK_BOX(vbox), restartButton, FALSE, FALSE, 0);                // Add restart button to the vertical box
+    gtk_box_pack_start(GTK_BOX(vbox), mainmenu1P, FALSE, FALSE, 0);                   // Add menu button to the vertical box
+    gtk_container_add(GTK_CONTAINER(gameWindow), vbox);                               // Add the vertical box to the game window
 
     // centralised restart and menu buttons
     gtk_widget_set_halign(vbox, GTK_ALIGN_CENTER);
@@ -785,33 +782,34 @@ void one_player_mode()
 // Create 3x3 Tic Tac Toe Board
 GtkWidget *create_board1P()
 {
-    GtkWidget *gridContainer = gtk_grid_new();
-    gtk_widget_set_name(gridContainer, "gridContainer");
+    GtkWidget *gridContainer = gtk_grid_new(); // Create a new grid container for the Tic Tac Toe board    
+    gtk_widget_set_name(gridContainer, "gridContainer"); // Set gridContainer as id "gridContainer" for CSS styling
 
     // Create buttons for each cell in the grid
-    for (int i = 0; i < SIZE; i++)
+    for (int i = 0; i < SIZE; i++) // Loop through each row in the grid
     {
-        for (int j = 0; j < SIZE; j++)
+        for (int j = 0; j < SIZE; j++) // Loop through each column in the grid                     
         {
-            buttons[i][j] = gtk_button_new_with_label(""); // Empty label initially
-            g_signal_connect(buttons[i][j], "clicked", G_CALLBACK(board_button_clicked1P), GINT_TO_POINTER(i * SIZE + j));
-            gtk_grid_attach(GTK_GRID(gridContainer), buttons[i][j], j, i, 1, 1);
-            gtk_widget_set_size_request(buttons[i][j], 100, 100); // Set button size
+            buttons[i][j] = gtk_button_new_with_label(""); // Create board buttons with empty label
+            g_signal_connect(buttons[i][j], "clicked", G_CALLBACK(board_button_clicked1P), GINT_TO_POINTER(i * SIZE + j)); // Calls for board_button_clicked function when a button is clicked
+            gtk_grid_attach(GTK_GRID(gridContainer), buttons[i][j], j, i, 1, 1); // Attach the buttons to the grid container
+            gtk_widget_set_size_request(buttons[i][j], 100, 100); // Set board button size as width: 100, height: 100
         }
     }
 
     // Set the drawing area to draw grid lines
-    grid = gtk_drawing_area_new();
-    gtk_widget_set_size_request(grid, 300, 300); // Set size of the drawing area
-    gtk_grid_attach(GTK_GRID(gridContainer), grid, 0, 0, SIZE, SIZE);
-    gtk_widget_set_name(grid, "grid");
-    g_signal_connect(grid, "draw", G_CALLBACK(draw_grid), NULL);
+    grid = gtk_drawing_area_new();                                      // Create a new drawing area for the grid
+    gtk_widget_set_size_request(grid, 300, 300);                        // Set size of the drawing area as width: 300, height: 300
+    gtk_grid_attach(GTK_GRID(gridContainer), grid, 0, 0, SIZE, SIZE);   // Attach the drawing area to the grid container
+    gtk_widget_set_name(grid, "grid");                                  // Set grid as id "grid" for CSS styling
+    g_signal_connect(grid, "draw", G_CALLBACK(draw_grid), NULL);        // Calls for draw_grid function to draw grid lines
 
     // centralised tic tac toe board
-    gtk_widget_set_halign(gridContainer, GTK_ALIGN_CENTER);
-    gtk_widget_set_valign(gridContainer, GTK_ALIGN_CENTER);
+    gtk_widget_set_halign(gridContainer, GTK_ALIGN_CENTER);             // Center the grid horizontally
+    gtk_widget_set_valign(gridContainer, GTK_ALIGN_CENTER);             // Center the grid vertically
 
-    return gridContainer;
+    // Return the grid container
+    return gridContainer; 
 }
 
 // Button of the grid is clicked

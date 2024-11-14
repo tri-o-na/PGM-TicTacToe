@@ -1,71 +1,44 @@
+/* This file is to convert the entire program to dark mode */
+/* Set mainWindow to black background with white text, removing any background image */
 #mainWindow {
-    /* Set all backgrounds to black */
     background-color: #1d1d1d;
     color: white;
     background-image: none;
 }
 
+/* Set playWindow to black background with white text */
 #playWindow {
-    /* Set all backgrounds to black */
     background-color: #1d1d1d;
     color: white;
 }
 
-
+/* Set all buttons to black with a blue glowing border and box shadow */
 button {
-    /* Darker button background */
     background-color: #1d1d1d;
-    color: #1d1d1d;
     border: 2px solid #3498db;
     box-shadow: 0px 0px 5px 2px #3498db;
 }
 
-#scoreText{
-    color:white;
-}
-#turnText{
+/* Set scoreText and turnText to white text */
+#scoreText,
+#turnText {
     color: white;
 }
 
+/* Set these buttons to white text, and grey border, removing any background image */
 #onePlayerButton,
 #twoPlayerButton,
 #darkModeButton,
 #soundButton,
 #restartButton,
 #menuButton {
-    padding: 10px;
     background-image: none;
     color: white;
     border: solid 1px grey;
 }
 
+/* Set darkModeButton and soundButton icons to white */
 #darkModeButton,
 #soundButton {
     color: white;
-    text-shadow: 0px 0px 5px #2ecc71, 0px 0px 10px #2ecc71;
 }
-
-
-#gridContainer {
-    background-color: red;
-    background-image: none;
-}
-
-#board {
-    background-color: green;
-    background-image: none;
-    border-image: none;
-    color: white;
-}
-
-#grid {
-    background-color: pink;
-    color: pink;
-    background-image: none;
-}
-
-/* #xoButton {
-    background-color: #1d1d1d;
-    background-image: none;
-    color: white;
-} */

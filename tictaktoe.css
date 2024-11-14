@@ -1,3 +1,5 @@
+/* Set mainWindow and playWindow to white background color, black font color and Arial font 
+    Setting the colors is to revert back from dark mode*/
 #mainWindow,
 #playWindow {
     background-color: #ffffff;
@@ -5,18 +7,17 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Set all buttons to have 10px padding, with a border, light grey gradient background and black font color with no box shadow 
+    Setting the colors is to revert back from dark mode*/
 button {
-    /* font-size: 100px; */
     padding: 10px;
     border: solid 1px white;
     background: linear-gradient(to bottom, #ffffff, #e0e0e0);
-    /* Light gradient */
-    /* background-color: #FAF9F6; */
     box-shadow: none;
     color: black;
 }
 
-
+/* Set header id to 45px font size, bolded, with fantasy font */
 #header {
     font-size: 45px;
     font-weight: bold;
@@ -24,71 +25,46 @@ button {
 
 }
 
-#scoreText{
-    color:black;
+/* Set scoreText id to black font with a bigger font size of 20px 
+    Setting the colors is to revert back from dark mode*/
+#scoreText {
+    color: black;
     font-size: 20px;
 }
-#turnText{
-    color: black;
-    font-size: 24px;   
-} 
 
+/* Set turnText id to black font with a bigger font size of 24px 
+    Setting the colors is to revert back from dark mode*/
+#turnText {
+    color: black;
+    font-size: 24px;
+}
+
+/* Set all buttons except the xoButton to font size 18px and bold */
 #onePlayerButton,
 #twoPlayerButton,
 #darkModeButton,
 #soundButton,
 #restartButton,
-#menuButton, 
+#menuButton,
 #easy,
 #hard,
 #impossible,
-#mainmenu1P{
+#mainmenu1P {
     font-size: 18px;
     font-weight: bold;
 }
 
+/* Set darkModeButton and soundButton, buttons with icon, to a lighter black font color, and remove text shadow
+    This is to revert back from dark mode */
 #darkModeButton,
 #soundButton {
     color: #1d1d1d;
     text-shadow: none;
 }
 
-#textLabel {
-    font-size: 18px;
-    font-weight: bold;
-}
-
-
+/* Set size of X and O to 70px with bold and no padding */
 #xoButton {
     font-size: 70px;
     font-weight: bold;
     padding: 0px;
-}
-
-#xoImage {
-    /* background-color: blue; */
-    padding: 5px;
-    border-radius: 5px;
-    margin: 100px;
-}
-
-
-/* pop ups */
-#popUpLabel{
-    font-size: 24px;
-    font-weight: bold;
-    color: #333333; /* Dark gray */
-    padding: 10px;
-}
-
-.dialog {
-    background-color: #f0f0f0; /* Light gray for the dialog background */
-    border: 2px solid #AABFA9; /* Match grid line color */
-    border-radius: 10px;
-    padding: 10px;
-}
-
-/* Style for the dialog background */
-#dialog {
-    background-color: transparent;
 }
