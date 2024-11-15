@@ -39,6 +39,7 @@ int board[SIZE][SIZE];              // 2D array store the state of the game (0 f
 int currentPlayer;                  // Track the current player (1 or 2)
 int game_active;                    // Flag to indicate if the game is active (1) or over (0)
 static int is_dark_mode = 0;        // Global variable to track dark mode state
+static int win = 0;
 
 GtkWidget *scoreboard;              // Text line to display Player Tie Player
                                     //                        {0}  {2}  {3}
@@ -70,8 +71,8 @@ void impossiblemode_button(GtkWidget *widget, gpointer data);               // B
 void mainmenu1P_button(GtkWidget *widget, gpointer data);                   // Button for 'Main Menu' in 1P mode
 void main_menu();                                                           // Create the Main menu window
 void apply_css();                                                           // Apply CSS for styling    
-void toggle_dark_mode();                                                    // Dark mode
 void dark_mode_button(GtkWidget *widget, gpointer data);                    // Button for 'Dark Mode'
+void win_toggle(int start_effect);                                                          // Toggle for win, when win will trigger win.css
 static gboolean draw_grid(GtkWidget *widget, cairo_t *cr, gpointer data);   // Draw grid lines
 void AImove();                                                              // AI move    
 void randmove(int *row,int *col);               
@@ -99,6 +100,16 @@ void apply_css()
         gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(darkMode_provider), GTK_STYLE_PROVIDER_PRIORITY_USER); // Apply CSS dark mode provider to default screen based on user priority
 
         g_object_unref(darkMode_provider); // Release dark mode provider
+    }
+
+    // Load win CSS if win
+    if (win == 1)
+    {
+        GtkCssProvider *win_provider = gtk_css_provider_new(); // Create new CSS provider
+        gtk_css_provider_load_from_path(win_provider, "win.css", NULL); // Load CSS from win.css file
+        gtk_style_context_add_provider_for_screen(gdk_screen_get_default(), GTK_STYLE_PROVIDER(win_provider), GTK_STYLE_PROVIDER_PRIORITY_USER); // Apply CSS win provider to default screen based on user priority
+
+        g_object_unref(win_provider); // Release dark mode provider
     }
 
     g_object_unref(provider); // Release the main CSS provider
@@ -491,21 +502,25 @@ void update_scoreboard(int winner)
     switch (winner)
     {
     case 1:
-        play_music(&you_win_music); // Play results sound effect    
+        play_music(&you_win_music); // Play results sound effect
+        win_toggle(1);                   // Toggle win to produce win effect    
         score[0] += 1;
         break;
     case 2:
         if (choice>=1)
         {
             play_music(&you_lose_music); // Play results sound effect
+            win_toggle(1);                   // Toggle win to produce win effect 
         }
 
         else 
-        play_music(&you_win_music); // Play results sound effect    
+        play_music(&you_win_music); // Play results sound effect
+        win_toggle(1);                   // Toggle win to produce win effect     
         score[1] += 1;
         break;
     case 3:
-        play_music(&draw_music); // Play results sound effect           
+        play_music(&draw_music); // Play results sound effect
+        win_toggle(1);                   // Toggle win to produce win effect            
         score[2] += 1;
         break;
     default:
@@ -521,6 +536,7 @@ void update_scoreboard(int winner)
 
 void reset_scoreboard()
 {
+    win_toggle(0);                   // Toggle win to off win effect 
     memset(score, 0, sizeof(score)); // Reset the score values to 0
 }
 
@@ -530,20 +546,24 @@ void reset_game()
     if (choice == 1)    
     {
         play_music(&easy_music);
+        win_toggle(0);                   // Toggle win to off win effect 
     }
     
     else if (choice == 3)    
     {
         play_music(&hard_music);
+        win_toggle(0);                   // Toggle win to off win effect 
     }
 
     else if (choice == 4)    
     {
         play_music(&impossible_music);
+        win_toggle(0);                   // Toggle win to off win effect 
     }
 
     else
     play_music(&easy_music);
+    win_toggle(0);                   // Toggle win to off win effect 
     play_sound_effect(&button_music);
     init_game(); // Initialize the game
     gtk_widget_queue_draw(grid); // Refresh drawing area
@@ -576,16 +596,26 @@ void mainmenu2P_button(GtkWidget *widget, gpointer data)
 }
 
 // Dark mode
-void toggle_dark_mode()
-{
-    is_dark_mode = !is_dark_mode; // Toggle the dark mode state
-    apply_css();                  // Reapply CSS based on the new state
-}
-
 void dark_mode_button(GtkWidget *widget, gpointer data)
 {
     play_sound_effect(&button_music); // Sound effect when a button is pressed      
-    toggle_dark_mode(); // Call the toggle function when the button is clicked
+    is_dark_mode = !is_dark_mode;     // Toggle dark mode state
+    apply_css();                      // Reapply CSS based on new state
+}
+
+// Win mode
+void win_toggle(int start_effect)
+{
+    if (start_effect == 1)
+    {
+        win = 1; // Set win mode to on
+    }
+    else if (start_effect == 0)
+    {
+        win = 0; // Set win mode to off
+    }
+
+    apply_css(); // Reapply CSS based on new state
 }
 
 int bestmove(int *bestrow, int *bestcol)
