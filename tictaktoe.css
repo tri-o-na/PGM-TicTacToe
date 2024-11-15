@@ -22,7 +22,6 @@ button {
     font-size: 45px;
     font-weight: bold;
     font-family: fantasy;
-
 }
 
 /* Set scoreText id to black font with a bigger font size of 20px 
@@ -62,9 +61,11 @@ button {
     text-shadow: none;
 }
 
+
 /* Set size of X and O to 70px with bold and no padding */
 #xoButton {
     font-size: 70px;
     font-weight: bold;
     padding: 0px;
+    animation: none;
 }

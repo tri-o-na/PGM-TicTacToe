@@ -31,7 +31,11 @@ button {
 #darkModeButton,
 #soundButton,
 #restartButton,
-#menuButton {
+#menuButton,
+#easy,
+#hard,
+#impossible,
+#mainmenu1P {
     background-image: none;
     color: white;
     border: solid 1px grey;
@@ -41,4 +45,5 @@ button {
 #darkModeButton,
 #soundButton {
     color: white;
+    animation: none;
 }
