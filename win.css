@@ -2,8 +2,14 @@
     0% {
         color: #000000; /* Start with black text */
     }
+    25% {
+        color: #3498db; /* Hide the text */
+    }
     50% {
         color: transparent; /* Hide the text */
+    }
+    75% {
+        color: #3498db; /* Hide the text */
     }
     100% {
         color: #000000; /* Back to black text */
@@ -14,5 +20,5 @@
     font-size: 70px;
     font-weight: bold;
     padding: 0px;
-    animation: blink 1s infinite;
+    animation: blink 0.25s infinite;
 }
