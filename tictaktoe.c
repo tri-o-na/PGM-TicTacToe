@@ -1036,7 +1036,7 @@ void randmove(int *row, int *col)
             if (board[i][j] == 0) // if board is an empty space
             {
                 availmoves[count]= i*SIZE+j; //convert index into flattened index and store in another aray
-                count++; //count is incremented everytime an empty space is found
+                count+=1; //count is incremented everytime an empty space is found
             }
         }
     }
