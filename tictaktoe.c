@@ -60,10 +60,10 @@ int *is_muted_ptr;     // Pointer variable for mute music variable
 void init_game();                                                         // Initialize the game
 void board_button_clicked2P(GtkWidget *button, gpointer data);            // When two player mode board button is clicked
 void board_button_clicked1P(GtkWidget *xoButton, gpointer data);          // When one player mode board button is clicked
-int check_winner2P();                                                     // Check for a winner in two player mode
-int check_tie2P();                                                        // Check for a tie in two player mode
-int check_winner1P();                                                     // Minimax uses this function to check for winner
-int check_tie1P();                                                        // Minimax uses this function to check for tie
+int check_winner();                                                     // Check for a winner in two player mode
+int check_tie();                                                        // Check for a tie in two player mode
+int evalWin();                                                     // Minimax uses this function to check for winner
+int evalTie();                                                        // Minimax uses this function to check for tie
 void reset_game();                                                        // When restart game button is clicked
 void two_player_mode();                                                   // When two player button is clicked
 void one_player_mode();                                                   // Create the one player window
@@ -369,8 +369,8 @@ void board_button_clicked2P(GtkWidget *xoButton, gpointer data)
 
         gtk_widget_set_name(buttons[row][col], "xoButton"); // Use button id "xoButton" for CSS styling
 
-        check_winner2P(); // Check for a winner
-        check_tie2P();    // Check for a tie
+        check_winner(); // Check for a winner
+        check_tie();    // Check for a tie
 
         if (game_active)
         { // Only switch turn if game is still active (game state: 0 for inactive, 1 for active)
@@ -381,7 +381,7 @@ void board_button_clicked2P(GtkWidget *xoButton, gpointer data)
 }
 
 // Check for a winner for two player mode
-int check_winner2P()
+int check_winner()
 {
     // Check rows and columns
     for (int i = 0; i < SIZE; i++) // Loop 3 times to check each row & column (0, 1, 2)
@@ -671,7 +671,7 @@ int bestmove(int *bestrow, int *bestcol)
 
 int minimax(int depth, int alpha, int beta, int max)
 {
-    int score = check_winner1P(); // initialises variable to the value that check_winner1P returns for ease of reading
+    int score = evalWin(); // initialises variable to the value that check_winner1P returns for ease of reading
     if (score == 10)              // if AI wins
     {
         return score - depth; // depth is subtracted from score to make AI choose the fasteset route to win
@@ -680,7 +680,7 @@ int minimax(int depth, int alpha, int beta, int max)
     {
         return score + depth; // depth is added to score to make AI delay the loss
     }
-    else if (check_tie1P() == 0)
+    else if (evalTie() == 0)
     {
         return 0; // if draw, end the minimax and return score of 0
     }
@@ -865,8 +865,8 @@ void board_button_clicked1P(GtkWidget *xoButton, gpointer data)
         // Set a name for the button for CSS styling
         gtk_widget_set_name(buttons[row][col], "xoButton"); // Use the button's name
 
-        check_winner2P();
-        check_tie2P();
+        check_winner();
+        check_tie();
 
         if (game_active)
         { // Only switch turn if game is still active
@@ -901,8 +901,8 @@ void MLAImove()
         // Set a name for the button for CSS styling
         gtk_widget_set_name(buttons[rowPos][colPos], "xoButton"); // Use the button's name
 
-        check_winner2P(); // check if anyone has won
-        check_tie2P();    // check for tie
+        check_winner(); // check if anyone has won
+        check_tie();    // check for tie
     }
     else
         printf("Board Coord {%d,%d}", rowPos, colPos); // For Debugging Purpose
@@ -946,13 +946,13 @@ void AImove()
         // Set a name for the button for CSS styling
         gtk_widget_set_name(buttons[row][col], "xoButton"); // Use the button's name
 
-        check_winner2P(); // check if anyone has won
-        check_tie2P();    // check for tie
+        check_winner(); // check if anyone has won
+        check_tie();    // check for tie
     }
 }
 
 // Check for a winner for one player mode
-int check_winner1P()
+int evalWin()
 {
     int status = 0;
     for (int i = 0; i < 3; i++)
@@ -1007,7 +1007,7 @@ int check_winner1P()
 }
 
 // check for tie
-int check_tie1P()
+int evalTie()
 {
     int space = 9;
     // Checks for non empty cell
