@@ -74,8 +74,7 @@ void two_player_button(GtkWidget *widget, gpointer data);                 // But
 void easymode_button(GtkWidget *widget, gpointer data);                   // Button for 'Easy'
 void hardmode_button(GtkWidget *widget, gpointer data);                   // Button for 'Hard'
 void impossiblemode_button(GtkWidget *widget, gpointer data);             // Button for 'Impossible'
-void mleasymode_button(GtkWidget *widget, gpointer data);                 // Button for 'ML Easy'
-void mlhardmode_button(GtkWidget *widget, gpointer data);                 // Button for 'ML Hard'
+void mlmode_button(GtkWidget *widget, gpointer data);                     // Button for 'Machine Learning'
 void mainmenu1P_button(GtkWidget *widget, gpointer data);                 // Button for 'Main Menu' in 1P mode
 void main_menu();                                                         // Create the Main menu window
 void apply_css();                                                         // Apply CSS for styling
@@ -1083,10 +1082,8 @@ void diffsel()
     gtk_widget_set_name(mainmenu1P, "mainmenu1P"); // Set a name for CSS styling
 
     // Create buttons for ML difficulties
-    GtkWidget *mleasy_button = gtk_button_new_with_label("ML Easy");
-    gtk_widget_set_name(mleasy_button, "mleasy");
-    GtkWidget *mlhard_button = gtk_button_new_with_label("ML Hard");
-    gtk_widget_set_name(mlhard_button, "mlhard");
+    GtkWidget *ml_button = gtk_button_new_with_label("ML AI");
+    gtk_widget_set_name(ml_button, "ml");
 
     // Create a GtkGrid for layout
     GtkWidget *grid = gtk_grid_new();
@@ -1102,16 +1099,14 @@ void diffsel()
     gtk_grid_attach(GTK_GRID(grid), easy_button, 1, 1, 1, 1);
     gtk_grid_attach(GTK_GRID(grid), hard_button, 1, 2, 1, 1);
     gtk_grid_attach(GTK_GRID(grid), impossible_button, 1, 3, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), mleasy_button, 1, 4, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), mlhard_button, 1, 5, 1, 1);
-    gtk_grid_attach(GTK_GRID(grid), mainmenu1P, 1, 6, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), ml_button, 1, 4, 1, 1);
+    gtk_grid_attach(GTK_GRID(grid), mainmenu1P, 1, 5, 1, 1);
 
     g_signal_connect(mainmenu1P, "clicked", G_CALLBACK(mainmenu1P_button), NULL);
     g_signal_connect(easy_button, "clicked", G_CALLBACK(easymode_button), NULL);
     g_signal_connect(hard_button, "clicked", G_CALLBACK(hardmode_button), NULL);
     g_signal_connect(impossible_button, "clicked", G_CALLBACK(impossiblemode_button), NULL);
-    g_signal_connect(mleasy_button, "clicked", G_CALLBACK(mleasymode_button), NULL);
-    g_signal_connect(mlhard_button, "clicked", G_CALLBACK(mlhardmode_button), NULL);
+    g_signal_connect(ml_button, "clicked", G_CALLBACK(mlmode_button), NULL);
 
     gtk_container_add(GTK_CONTAINER(diffMenu), grid);
 
@@ -1148,19 +1143,7 @@ void impossiblemode_button(GtkWidget *widget, gpointer data)
     one_player_mode();
 }
 
-void mleasymode_button(GtkWidget *widget, gpointer data)
-{
-    play_music(&impossible_music);
-    play_sound_effect(&button_music); // Sound effect when a button is pressed
-
-    MLAIActive = 1; // Set AI to be on ML state rather than MinMax
-    InitMLModelEasy(); // Call the model to set up using the untrained coefficient and intercept from the ml header file
-
-    gtk_widget_hide(diffMenu);
-    one_player_mode();
-}
-
-void mlhardmode_button(GtkWidget *widget, gpointer data)
+void mlmode_button(GtkWidget *widget, gpointer data)
 {
     play_music(&impossible_music);
     play_sound_effect(&button_music); // Sound effect when a button is pressed

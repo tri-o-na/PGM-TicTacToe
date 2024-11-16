@@ -270,21 +270,6 @@ void TestMLAI(){
 
     int possibleMoves[9][10] = {};
 
-    // NumOfPossibleMoves = GetNextPossibleMoves(possibleMoves, board);
-
-    // PrintMLBoardPossibleMoves(possibleMoves);
-
-    // double possibleMovesScores[9] = {};
-    
-    // EvalutePossibleMoves(possibleMoves,possibleMovesScores);
-    // PrintPossibleScores(possibleMovesScores);
-
-    // int selectedMove = SelectNextMove(possibleMovesScores);
-
-    // printf("SEEEEEEEEEEEEEEEEEEEEEEEELECTING MOVE\n");
-    // PrintMLBoard(possibleMoves[selectedMove]);
-    // GetAIMoveBoardCoord(possibleMoves,selectedMove);
-
     int boardCoord = GetMLAIMove(board);
     printf("\nMove to Coord: %d",boardCoord);
 }
