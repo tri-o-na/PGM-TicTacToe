@@ -1182,16 +1182,15 @@ void mainmenu1P_button(GtkWidget *widget, gpointer data)
     main_menu();
 }
 
-//*************************Music TESTING******************************** */
 // Initialize MiniAudio
-void init_audio()
+void init_audio() 
 {
-    if (ma_engine_init(NULL, &engine) != MA_SUCCESS)
+    if (ma_engine_init(NULL, &engine) != MA_SUCCESS) 
     {
         g_printerr("Failed to initialize audio engine.\n");
-    }
+    } 
 
-    if (ma_sound_init_from_file(&engine, "music_files/MainMenu.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &main_menu_music) != MA_SUCCESS)
+    if (ma_sound_init_from_file(&engine, "music_files/MainMenu.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &main_menu_music) != MA_SUCCESS) 
     {
         printf("Failed to load Main_Menu_Music.\n");
     }
@@ -1201,54 +1200,54 @@ void init_audio()
         printf("Failed to load easy_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/Hard.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS)
+    if (ma_sound_init_from_file(&engine, "music_files/Hard.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &hard_music) != MA_SUCCESS) 
     {
         printf("Failed to load hard_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/Impossible.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &impossible_music) != MA_SUCCESS)
+    if (ma_sound_init_from_file(&engine, "music_files/Impossible.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &impossible_music) != MA_SUCCESS) 
     {
         printf("Failed to load impossible_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/YouWin.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &you_win_music) != MA_SUCCESS)
+    if (ma_sound_init_from_file(&engine, "music_files/YouWin.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &you_win_music) != MA_SUCCESS) 
     {
         printf("Failed to load you_win_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/YouLose.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &you_lose_music) != MA_SUCCESS) // Optional
+    if (ma_sound_init_from_file(&engine, "music_files/YouLose.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &you_lose_music) != MA_SUCCESS)  
     {
         printf("Failed to load you_lose_music.\n");
     }
-
-    if (ma_sound_init_from_file(&engine, "music_files/ButtonPress.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &button_music) != MA_SUCCESS)
+    
+    if (ma_sound_init_from_file(&engine, "music_files/ButtonPress.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &button_music) != MA_SUCCESS) 
     {
         printf("Failed to load button_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/Click.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &click_music) != MA_SUCCESS)
+    if (ma_sound_init_from_file(&engine, "music_files/Click.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &click_music) != MA_SUCCESS) 
     {
         printf("Failed to load click_music.\n");
     }
 
-    if (ma_sound_init_from_file(&engine, "music_files/draw.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &draw_music) != MA_SUCCESS)
+    if (ma_sound_init_from_file(&engine, "music_files/draw.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &draw_music) != MA_SUCCESS) 
     {
         printf("Failed to load click_music.\n");
     }
 
-    ma_sound_set_volume(&button_music, 1);  // Set button pressed sound effect volume to 100%
-    ma_sound_set_volume(&click_music, 1.5); // Set click effect volume to 150%
-    ma_sound_set_volume(&easy_music, 0.5);
-    ma_sound_set_volume(&hard_music, 0.5);
-    ma_sound_set_volume(&impossible_music, 0.5);
-    ma_sound_set_volume(&draw_music, 0.5);
-    ma_sound_set_volume(&main_menu_music, 0.4);
-    ma_sound_set_volume(&you_win_music, 0.5);
-    ma_sound_set_volume(&you_lose_music, 0.6);
+    ma_sound_set_volume(&button_music, 1);            //Set button pressed sound effect volume to 100%
+    ma_sound_set_volume(&click_music, 1.5);           //Set click effect volume to 150%
+    ma_sound_set_volume(&easy_music, 0.4);            //Set easy mode volume to 40%
+    ma_sound_set_volume(&hard_music, 0.4);            //Set hard mode volume to 40%
+    ma_sound_set_volume(&impossible_music, 0.4);      //Set impossible volume to 40%      
+    ma_sound_set_volume(&draw_music, 0.5);            //Set impossible volume to 50%
+    ma_sound_set_volume(&main_menu_music, 0.4);       //Set main_menu music to 40%   
+    ma_sound_set_volume(&you_win_music, 0.5);         //Set you win music to 50%   
+    ma_sound_set_volume(&you_lose_music, 0.5);        ///Set you lose music to 50%     
 }
 
 // Shutdown MiniAudio engine
-void cleanup_audio()
+void cleanup_audio() 
 {
     ma_sound_uninit(&main_menu_music);
     ma_sound_uninit(&easy_music);
@@ -1262,60 +1261,60 @@ void cleanup_audio()
     ma_engine_uninit(&engine);
 }
 
-// Plays BackGround music
+//Plays BackGround music
 void play_music(ma_sound *music)
-{
-    if (is_muted == 0) // If game is not muted
+{   
+    if (is_muted ==0)                                   //If game is not muted
     {
         stop_all_music();
-        ma_sound_seek_to_pcm_frame(music, 0); // Restart music to 0:00
-        ma_sound_set_looping(music, MA_TRUE); // Loops the music
-        ma_sound_start(music);                // start background music
+        ma_sound_seek_to_pcm_frame(music, 0);            //Restart music to 0:00
+        ma_sound_set_looping(music, MA_TRUE);            //Loops the music
+        ma_sound_start(music);                           //start background music        
     }
-    else // If game is muted
+    else                                               //If game is muted
     {
         stop_all_music();
     }
 }
 
-// Plays sound effect music
+//Plays sound effect music
 void play_sound_effect(ma_sound *music)
-{
-    ma_sound_seek_to_pcm_frame(music, 0); // Restart sound effect music to 0:00
-    ma_sound_start(music);                // Start sound effect music
+{   
+    ma_sound_seek_to_pcm_frame(music, 0);            //Restart sound effect music to 0:00
+    ma_sound_start(music);                           //Start sound effect music
 }
 
-// Stops all music
+//Stops all music
 void stop_all_music()
 {
-    ma_sound_stop(&main_menu_music);  // Stop main menu music
-    ma_sound_stop(&easy_music);       // Stop easy music
-    ma_sound_stop(&hard_music);       // Stop hard music
-    ma_sound_stop(&impossible_music); // Stop impossible music
-    ma_sound_stop(&you_win_music);    // Stop you win music
-    ma_sound_stop(&you_lose_music);   // Stop you lose music
-    ma_sound_stop(&draw_music);       // Stop you lose music
-}
+    ma_sound_stop(&main_menu_music);                //Stop main menu music
+    ma_sound_stop(&easy_music);                     //Stop easy music
+    ma_sound_stop(&hard_music);                     //Stop hard music
+    ma_sound_stop(&impossible_music);               //Stop impossible music
+    ma_sound_stop(&you_win_music);                  //Stop you win music
+    ma_sound_stop(&you_lose_music);                 //Stop you lose music
+    ma_sound_stop(&draw_music);                     //Stop you lose music    
+}    
 
 // Toggles muting of all music
 void mute_music()
 {
     int *is_muted_ptr = &is_muted;
-    if (is_muted == 1) // if mute button is pressed when game is muted
+    if (is_muted ==1) //if mute button is pressed when game is muted
     {
         // Unmute music
-        *is_muted_ptr = 0;
+        *is_muted_ptr = 0;        
         play_music(&main_menu_music);
-        printf("%d", is_muted);
+        printf("%d",is_muted);
     }
-    else // if mute button is pressed when game is not muted
+    else             //if mute button is pressed when game is not muted 
     {
         // Mute music
         stop_all_music();
         *is_muted_ptr = 1;
-        printf("%d", is_muted);
+         printf("%d",is_muted);
     }
 }
 
 /************************************************************************/
-/************************************************************************/
+
