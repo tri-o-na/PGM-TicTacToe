@@ -1,11 +1,11 @@
 #include <gtk/gtk.h> //GUI library to call out new window
 // #include <gst/gst.h>
-// hi
+
 // Music libery header & its delcaration/functions*******************************/
 #define MINIAUDIO_IMPLEMENTATION
 #include "miniaudio.h"
 
-ma_engine engine;
+ma_engine engine;          // Declaration of the main audio engine object 
 ma_sound main_menu_music;  // Object to store main menu music
 ma_sound easy_music;       // Object to store easy music
 ma_sound hard_music;       // Object to store normal music
@@ -16,12 +16,12 @@ ma_sound draw_music;       // Object to store draw music
 ma_sound button_music;     // Object to store button pressed music
 ma_sound click_music;      // Object to store choice click music
 
-void play_music(ma_sound *music);
-void play_sound_effect(ma_sound *music);
-void init_audio();
-void cleanup_audio();
-void stop_all_music();
-void mute_music();
+void play_music(ma_sound *music); // Play background music
+void play_sound_effect(ma_sound *music); //PLay sound effects
+void init_audio();  // Starts audio engine
+void cleanup_audio(); // Shutdown MiniAudio engine and clear music files from memory 
+void stop_all_music(); // Stop music
+void mute_music(); // Toggle mute
 /*********************************************************************************/
 
 // ML AI using Logistic Regression Model Header************************************/
@@ -509,24 +509,24 @@ void update_scoreboard(int winner)
     switch (winner)
     {
     case 1:                         // If Player 1 wins
-        play_music(&you_win_music); // Play results sound effect
+        play_music(&you_win_music); // Play results music 
         win_toggle(1);              // Toggle win to produce win effect
         score[0] += 1;
         break;
     case 2: // If Player 2 wins
         if (choice >= 1 || MLAIActive == 1)
         {
-            play_music(&you_lose_music); // Play results sound effect
+            play_music(&you_lose_music); // Play results music
             win_toggle(1);               // Toggle win to produce win effect
         }
 
         else
-            play_music(&you_win_music); // Play results sound effect
+            play_music(&you_win_music); // Play results music 
         win_toggle(1);                  // Toggle win to produce win effect
         score[1] += 1;
         break;
     case 3:                      // If Tie
-        play_music(&draw_music); // Play results sound effect
+        play_music(&draw_music); // Play results music
         win_toggle(1);           // Toggle win to produce win effect
         score[2] += 1;
         break;
@@ -570,8 +570,10 @@ void reset_game()
     }
 
     else
+    {
         play_music(&easy_music);
-    win_toggle(0); // Toggle win to off win effect
+        win_toggle(0); // Toggle win to off win effect
+    }
     play_sound_effect(&button_music);
     init_game();                 // Initialize the game
     gtk_widget_queue_draw(grid); // Refresh drawing area
@@ -1115,7 +1117,7 @@ void diffsel()
 
 void easymode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&easy_music);
+    play_music(&easy_music);          // play easy music
     play_sound_effect(&button_music); // Sound effect when a button is pressed
     choiceptr = &choice;
     *choiceptr = 1;
@@ -1125,7 +1127,7 @@ void easymode_button(GtkWidget *widget, gpointer data)
 
 void hardmode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&hard_music);
+    play_music(&hard_music);          // play hard music
     play_sound_effect(&button_music); // Sound effect when a button is pressed
     choiceptr = &choice;
     *choiceptr = 3;
@@ -1135,7 +1137,7 @@ void hardmode_button(GtkWidget *widget, gpointer data)
 
 void impossiblemode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&impossible_music);
+    play_music(&impossible_music);    // play impossible music
     play_sound_effect(&button_music); // Sound effect when a button is pressed
     choiceptr = &choice;
     *choiceptr = 4;
@@ -1145,7 +1147,7 @@ void impossiblemode_button(GtkWidget *widget, gpointer data)
 
 void mlmode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&impossible_music);
+    play_music(&impossible_music);     // play impossible music
     play_sound_effect(&button_music); // Sound effect when a button is pressed
 
     MLAIActive = 1; // Set AI to be on ML state rather than MinMax
@@ -1171,8 +1173,9 @@ void init_audio()
     if (ma_engine_init(NULL, &engine) != MA_SUCCESS) 
     {
         g_printerr("Failed to initialize audio engine.\n");
-    } 
-
+    }
+ 
+// Load Music files into objects
     if (ma_sound_init_from_file(&engine, "music_files/MainMenu.mp3", MA_SOUND_FLAG_STREAM, NULL, NULL, &main_menu_music) != MA_SUCCESS) 
     {
         printf("Failed to load Main_Menu_Music.\n");
@@ -1229,7 +1232,7 @@ void init_audio()
     ma_sound_set_volume(&you_lose_music, 0.5);        ///Set you lose music to 50%     
 }
 
-// Shutdown MiniAudio engine
+// Shutdown MiniAudio engine and clear music files from memory 
 void cleanup_audio() 
 {
     ma_sound_uninit(&main_menu_music);
@@ -1254,7 +1257,7 @@ void play_music(ma_sound *music)
         ma_sound_set_looping(music, MA_TRUE);            //Loops the music
         ma_sound_start(music);                           //start background music        
     }
-    else                                               //If game is muted
+    else                                                 //If game is muted
     {
         stop_all_music();
     }
