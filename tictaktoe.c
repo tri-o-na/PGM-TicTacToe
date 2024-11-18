@@ -601,7 +601,7 @@ void mainmenu2P_button(GtkWidget *widget, gpointer data)
 {
     choice = 0;
     play_sound_effect(&button_music); // Sound effect when a button is pressed
-    gtk_widget_hide(gameWindow);
+    gtk_widget_hide(gameWindow);      // Hide game window
     main_menu();
 }
 
@@ -1112,7 +1112,7 @@ void diffsel()
 
     gtk_container_add(GTK_CONTAINER(diffMenu), grid);
 
-    gtk_widget_show_all(diffMenu);
+    gtk_widget_show_all(diffMenu);  // Show difficulty  main menu
 }
 
 void easymode_button(GtkWidget *widget, gpointer data)
@@ -1121,17 +1121,17 @@ void easymode_button(GtkWidget *widget, gpointer data)
     play_sound_effect(&button_music); // Sound effect when a button is pressed
     choiceptr = &choice;
     *choiceptr = 1;
-    gtk_widget_hide(diffMenu);
+    gtk_widget_hide(diffMenu);        // Hide difficulty  main menu
     one_player_mode();
 }
 
 void hardmode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&hard_music);          // play hard music
-    play_sound_effect(&button_music); // Sound effect when a button is pressed
+    play_music(&hard_music);           // play hard music
+    play_sound_effect(&button_music);  // Sound effect when a button is pressed
     choiceptr = &choice;
     *choiceptr = 3;
-    gtk_widget_hide(diffMenu);
+    gtk_widget_hide(diffMenu);        // Hide difficulty  main menu
     one_player_mode();
 }
 
@@ -1141,7 +1141,7 @@ void impossiblemode_button(GtkWidget *widget, gpointer data)
     play_sound_effect(&button_music); // Sound effect when a button is pressed
     choiceptr = &choice;
     *choiceptr = 4;
-    gtk_widget_hide(diffMenu);
+    gtk_widget_hide(diffMenu);        // Hide difficulty  main menu
     one_player_mode();
 }
 
@@ -1153,7 +1153,7 @@ void mlmode_button(GtkWidget *widget, gpointer data)
     MLAIActive = 1; // Set AI to be on ML state rather than MinMax
     InitMLModel(); // call the model to set up using the trained coefficient and intercept from the ml header file
 
-    gtk_widget_hide(diffMenu);
+    gtk_widget_hide(diffMenu);      // Hide difficulty main menu
     one_player_mode();
 }
 
@@ -1162,8 +1162,7 @@ void mainmenu1P_button(GtkWidget *widget, gpointer data)
     choiceptr = &choice;
     choice = 0;
     play_sound_effect(&button_music); // Sound effect when a button is pressed
-    gtk_widget_hide(diffMenu);
-    gtk_widget_hide(gameWindow);
+    gtk_widget_hide(diffMenu);       // Hide difficulty main menu
     main_menu();
 }
 
@@ -1172,7 +1171,7 @@ void init_audio()
 {
     if (ma_engine_init(NULL, &engine) != MA_SUCCESS) 
     {
-        g_printerr("Failed to initialize audio engine.\n");
+        printf("Failed to initialize audio engine.\n");
     }
  
 // Load Music files into objects
