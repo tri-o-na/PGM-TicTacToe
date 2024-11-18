@@ -1147,7 +1147,7 @@ void impossiblemode_button(GtkWidget *widget, gpointer data)
 
 void mlmode_button(GtkWidget *widget, gpointer data)
 {
-    play_music(&impossible_music);     // play impossible music
+    play_music(&easy_music);     // play impossible music
     play_sound_effect(&button_music); // Sound effect when a button is pressed
 
     MLAIActive = 1; // Set AI to be on ML state rather than MinMax
