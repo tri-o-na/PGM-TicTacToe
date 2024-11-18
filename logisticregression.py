@@ -16,7 +16,7 @@ def InitEvaluationModel(GameData, GameOutcome):
     GameOutcome_np = np.array(GameOutcome)
 
     # Split the Data Set into training data and testing data
-    GameData_train, GameData_test, GameOutcome_train, GameOutcome_test = train_test_split(GameData_np, GameOutcome_np, test_size=0.2,random_state=42)
+    GameData_train, GameData_test, GameOutcome_train, GameOutcome_test = train_test_split(GameData_np, GameOutcome_np, test_size=0.2)
 
     # Insert the training data into the model
     EvaulationModel.fit(GameData_train,GameOutcome_train)
