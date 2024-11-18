@@ -461,7 +461,7 @@ int check_winner()
 }
 
 // Check for a tie for two player mode
-int check_tie2P()
+int check_tie()
 {
     int space = 9; // Total number of cells in the grid
 
