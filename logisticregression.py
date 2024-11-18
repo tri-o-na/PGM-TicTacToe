@@ -104,18 +104,18 @@ def ConvertData(substringList, index):
 def DefaultModel(ListOfPossibleMoves):
     # # Default Data
     GameData = [
-    [2, 2, 2, 0, 0, 0, 0, 0, 0],     # O wins top row
-    [0, 0, 0, 2, 2, 2, 0, 0, 0],     # O wins middle row
-    [0, 0, 0, 0, 0, 0, 2, 2, 2],     # O wins bottom row
-    [2, 0, 0, 0, 2, 0, 0, 0, 2],     # O wins left diagonally
-    [0, 0, 2, 0, 2, 0, 2, 0, 0],     # O wins right diagonally
-    [1, 1, 1, 0, 0, 0, 0, 0, 0],     # X wins top row
-    [0, 0, 0, 1, 1, 1, 0, 0, 0],     # X wins middle row
-    [0, 0, 0, 0, 0, 0, 1, 1, 1],     # X wins bottom row
-    [1, 0, 0, 0, 1, 0, 0, 0, 1],     # X wins left diagonally
-    [0, 0, 1, 0, 1, 0, 1, 0, 0],     # X wins right diagonally
-    [2, 2, 1, 1, 1, 2, 2, 1, 1],     # Draw
-    [1, 1, 2, 2, 2, 1, 1, 2, 2]      # Draw
+    [1, 1, 1, 0, 0, 0, 0, 0, 0],        # O wins top row
+    [0, 0, 0, 1, 1, 1, 0, 0, 0],        # O wins middle row
+    [0, 0, 0, 0, 0, 0, 1, 1, 1],        # O wins bottom row
+    [1, 0, 0, 0, 1, 0, 0, 0, 1],        # O wins left diagonally
+    [0, 0, 1, 0, 1, 0, 1, 0, 0],        # O wins right diagonally
+    [-1, -1, -1, 0, 0, 0, 0, 0, 0],     # X wins top row
+    [0, 0, 0, -1, -1, -1, 0, 0, 0],     # X wins middle row
+    [0, 0, 0, 0, 0, 0, -1, -1, -1],     # X wins bottom row
+    [-1, 0, 0, 0, -1, 0, 0, 0, -1],     # X wins left diagonally
+    [0, 0, -1, 0, -1, 0, -1, 0, 0],     # X wins right diagonally
+    [1, 1, -1, -1, -1, 1, 1, -1, -1],   # Draw
+    [-1, -1, 1, 1, 1, -1, -1, 1, 1]     # Draw
     ]
 
     GameOutcome = [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]  # O wins = 1, X wins or Draw = 0
@@ -144,7 +144,7 @@ ListOfPossibleMoves = [
     [1, 1, 1, 0, 0, 0, 0, 0, 0],
 ]
 
-UseDefault  = True # A boolean variable to set which model to use. Defaults to false, using the data set models instead
+UseDefault  = False # A boolean variable to set which model to use. Defaults to false, using the data set models instead
 
 if (UseDefault):
     DefaultModel(ListOfPossibleMoves)
