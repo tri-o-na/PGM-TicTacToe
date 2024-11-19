@@ -154,7 +154,7 @@ void main_menu()
 
     // Create toggle button for dark mode
     GtkWidget *darkModeButton = gtk_button_new();
-    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear-night", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
+    GtkWidget *moonicon = gtk_image_new_from_icon_name("weather-clear", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
     gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon);                                      // Set the icon image for the button
     gtk_widget_set_name(darkModeButton, "darkModeButton");                                           // Set darkModeButton as id "darkModeButton" for CSS styling
 
@@ -921,7 +921,7 @@ void AImove()
         break;
 
     case 3:
-        difficulty = 80; // 20% chance for AI to make a random move
+        difficulty = 90; // 10% chance for AI to make a random move
         break;
 
     case 4:
