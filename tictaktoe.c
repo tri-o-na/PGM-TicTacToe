@@ -921,7 +921,7 @@ void AImove()
         break;
 
     case 3:
-        difficulty = 90; // 10% chance for AI to make a random move
+        difficulty = 80; // 20% chance for AI to make a random move
         break;
 
     case 4:
