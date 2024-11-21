@@ -3,7 +3,6 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix
 from sklearn.model_selection import train_test_split
 
-
 EvaulationModel = LogisticRegression(max_iter=10000, solver='lbfgs') #Create the LogisticRegression Model
 NumRows = 958 #Set the numbers of rows to search through the data set files. Max is 958
 GameData = [[0,0,0,0,0,0,0,0,0]] # Variable to store the Game Data values from data set file
@@ -26,9 +25,13 @@ def InitEvaluationModel(GameData, GameOutcome):
     accuracy = accuracy_score(GameOutcome_test, EvaulationModelOutcome)
     print(f"\nOverall Accuracy: {accuracy}")
 
+    # Get the Probability of Error, 1 - accuracy
+    ProbabilityOfError = 1 - accuracy
+    print(f"Probability of Error: {ProbabilityOfError}")
+
     # Get the Confusion Matrix
     confusionMatrixResult = confusion_matrix(GameOutcome_test, EvaulationModelOutcome)
-    print(f"Confusion Matrix Result:\n TN: {confusionMatrixResult[0][0]}    FP: {confusionMatrixResult[0][1]}\n FN: {confusionMatrixResult[1][0]}     TP: {confusionMatrixResult[1][1]}")
+    print(f"\nConfusion Matrix Result:\n TN: {confusionMatrixResult[0][0]}    FP: {confusionMatrixResult[0][1]}\n FN: {confusionMatrixResult[1][0]}     TP: {confusionMatrixResult[1][1]}")
 
 # Testing the model with new board for its prediction
 def TestEvalutateBoard(ListOfPossibleMoves):
