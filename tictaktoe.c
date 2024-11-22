@@ -154,8 +154,8 @@ void main_menu()
 
     // Create toggle button for dark mode
     GtkWidget *darkModeButton = gtk_button_new();
-    GtkWidget *moonicon = gtk_image_new_from_icon_name("dialog-information", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
-    gtk_button_set_image(GTK_BUTTON(darkModeButton), moonicon);                                      // Set the icon image for the button
+    GtkWidget *lightbulbicon = gtk_image_new_from_icon_name("dialog-information", GTK_ICON_SIZE_BUTTON); // Create icon image for dark mode button
+    gtk_button_set_image(GTK_BUTTON(darkModeButton), lightbulbicon);                                      // Set the icon image for the button
     gtk_widget_set_name(darkModeButton, "darkModeButton");                                           // Set darkModeButton as id "darkModeButton" for CSS styling
 
     // Create sound button with icon
